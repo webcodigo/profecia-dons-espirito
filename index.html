@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profecia &amp; Dons do Espírito Santo — Biblioteca Reformada e Puritana (Séc. XIV–XVIII)</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="eyebrow">Acervo Histórico em Domínio Público · Séc. XIV–XVIII</span>
+      <h1>Profecia e Dons do Espírito Santo na Tradição Reformada e Puritana</h1>
+      <p class="subtitle">
+        Catálogo curado de livros, tratados, sermões, comentários bíblicos, cartas e relatos históricos de
+        <strong>Proto-Reformadores, Reformadores, Puritanos, Covenanters Escoceses e Reformados do século XVIII</strong>
+        sobre a continuidade, legitimidade e atuação positiva dos dons do Espírito Santo — sobretudo o dom de profecia.
+      </p>
+
+      <div class="stats-grid" aria-label="Resumo do acervo">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Obras Mapeadas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-translated">0</span>
+          <span class="stat-label">Traduções Concluídas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-proto">0</span>
+          <span class="stat-label">Proto-Reformadores (XIV–XV)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-reforma">0</span>
+          <span class="stat-label">Reforma (Séc. XVI)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-puritanos">0</span>
+          <span class="stat-label">Puritanos &amp; Covenanters (XVII)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-xviii">0</span>
+          <span class="stat-label">Reformados (Séc. XVIII)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-read-pct">0%</span>
+          <span class="stat-label" id="stat-read-detail">0 de 0 lidos</span>
+          <div style="margin-top:6px;height:6px;background:rgba(255,255,255,0.2);border-radius:3px;overflow:hidden;">
+            <div id="read-progress-bar" style="height:100%;width:0%;background:#10b981;transition:width .25s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filters-bar" aria-label="Filtros do catálogo">
+    <div class="container filters-inner">
+      <div class="filter-group">
+        <label class="filter-label" for="filter-period">Período:</label>
+        <select id="filter-period">
+          <option value="all">Todos os períodos</option>
+          <option value="01-proto-reformadores">1. Proto-Reformadores (Séc. XIV–XV)</option>
+          <option value="02-reforma-sec-xvi">2. Reforma (Séc. XVI)</option>
+          <option value="03-puritanos-e-covenanters-sec-xvii">3. Puritanos &amp; Covenanters (Séc. XVII)</option>
+          <option value="04-reformados-sec-xviii">4. Reformados (Séc. XVIII)</option>
+        </select>
+
+        <label class="filter-label" for="filter-focus">Enfoque:</label>
+        <select id="filter-focus">
+          <option value="all">Todos os enfoques</option>
+          <option value="continuacionismo">Continuacionismo / Profecia Preditiva</option>
+          <option value="manifestacoes">Manifestações Proféticas e Curas</option>
+          <option value="teologia">Teologia Positiva dos Dons / Profecia</option>
+        </select>
+
+        <label class="filter-label" for="filter-genre">Gênero:</label>
+        <select id="filter-genre">
+          <option value="all">Todos os gêneros</option>
+          <option value="exegese">Exegeses (comentários bíblicos)</option>
+          <option value="carta">Cartas</option>
+          <option value="biografia">Biografias, diários e relatos</option>
+          <option value="tratado">Tratados e sermões</option>
+        </select>
+
+        <label class="filter-label" for="filter-reading">Leitura:</label>
+        <select id="filter-reading">
+          <option value="all">Todas</option>
+          <option value="read">Lidas</option>
+          <option value="unread">Não lidas</option>
+          <option value="with-notes">Com notas pessoais</option>
+        </select>
+
+        <input type="search" id="filter-search" placeholder="Buscar autor, título, tema ou notas..." aria-label="Buscar autor, título, tema ou notas">
+        <button type="button" class="btn-reset" id="btn-reset">Limpar</button>
+      </div>
+
+      <div class="results-meta" id="results-meta">Exibindo 0 obras</div>
+    </div>
+  </nav>
+
+  <main class="catalog-main container" id="catalog-root"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Projeto documental <strong>Profecia &amp; Dons do Espírito Santo</strong> · Fontes originais verificadas em domínio público (Internet Archive, CCEL, Online Library of Liberty e acervos históricos).
+        Consulte também <a href="MAPEAMENTO.md">MAPEAMENTO.md</a> para a ficha bibliográfica completa em Markdown.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const PERIODS = [
+      { id: "01-proto-reformadores", title: "1. Proto-Reformadores (Séculos XIV–XV)" },
+      { id: "02-reforma-sec-xvi", title: "2. Reforma do Século XVI" },
+      { id: "03-puritanos-e-covenanters-sec-xvii", title: "3. Puritanos, Covenanters, Huguenotes e Nadere Reformatie (Século XVII)" },
+      { id: "04-reformados-sec-xviii", title: "4. Reformados do Século XVIII" }
+    ];
+
+    const FOCUS_META = {
+      continuacionismo: {
+        label: "Continuacionismo / Profecia Preditiva",
+        css: "badge-focus-continuacionismo"
+      },
+      manifestacoes: {
+        label: "Manifestações Proféticas e Curas",
+        css: "badge-focus-manifestacoes"
+      },
+      teologia: {
+        label: "Teologia Positiva dos Dons / Profecia",
+        css: "badge-focus-teologia"
+      }
+    };
+
+    const WORKS = [
+      // 01. Proto-Reformadores
+      {
+        period: "01-proto-reformadores",
+        author: "John Wycliffe (c. 1328–1384)",
+        title: "De Veritate Sacrae Scripturae & Select English Works",
+        year: "c. 1378",
+        language: "Latim / Inglês Médio",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Defende que a iluminação do Espírito Santo é indispensável para compreender as Escrituras e trata do ministério profético e da operação viva do Espírito contra o formalismo clerical.",
+        sources: [
+          { label: "Latin Works (Archive.org)", url: "https://archive.org/details/latinworks03wycl" },
+          { label: "English Works I (Archive.org)", url: "https://archive.org/details/cu31924092340938" },
+          { label: "English Works III (Archive.org)", url: "https://archive.org/details/selectenglishwork03wyclgoog" }
+        ],
+        translationUrl: "01-proto-reformadores/1-1-john-wycliffe.html"
+      },
+      {
+        period: "01-proto-reformadores",
+        author: "Jan Hus (c. 1372–1415)",
+        title: "The Letters of John Hus (Cartas de Constança)",
+        year: "1408–1415",
+        language: "Latim / Tcheco (Ed. Inglês 1904)",
+        focus: "manifestacoes",
+        genre: "carta",
+        summary: "Testemunhos da consolação imediata do Espírito Santo na prisão de Constança e declarações de tom profético sobre o despertamento vindouro da verdade na Igreja.",
+        sources: [
+          { label: "Internet Archive (1904)", url: "https://archive.org/details/lettersofjohnhus00husjuoft" },
+          { label: "Liberty Fund (HTML/PDF)", url: "https://oll.libertyfund.org/title/1994" }
+        ],
+        translationUrl: "01-proto-reformadores/1-2-jan-hus-cartas-de-constanca.html"
+      },
+      {
+        period: "01-proto-reformadores",
+        author: "Girolamo Savonarola (1452–1498)",
+        title: "Compendium Revelationum (Compendio di revelationi)",
+        year: "1495",
+        language: "Italiano / Latim",
+        focus: "continuacionismo",
+        genre: "tratado",
+        summary: "Relato teológico-autobiográfico em que Savonarola expõe suas visões sobre a reforma e o juízo da Igreja, defendendo explicitamente a continuidade do dom profético.",
+        sources: [
+          { label: "Incunábulo 1495 (BPL / IA)", url: "https://archive.org/details/compendiodirevel00savo" },
+          { label: "Edição 1495 (BNCF / IA)", url: "https://archive.org/details/ita-bnc-in2-00000267-001" }
+        ],
+        translationUrl: "01-proto-reformadores/1-3-savonarola-compendium-revelationum.html"
+      },
+      {
+        period: "01-proto-reformadores",
+        author: "Girolamo Savonarola (1452–1498)",
+        title: "Dialogus de Veritate Prophetica",
+        year: "1497–1498",
+        language: "Latim",
+        focus: "continuacionismo",
+        genre: "tratado",
+        summary: "Diálogo apologético com sete viajantes que simbolizam os sete dons do Espírito Santo (acrôstico VERITAS), estabelecendo critérios para discernir a verdadeira profecia pós-apostólica.",
+        note: "Edição crítica de referência: Angela Crucitti (Roma, 1974), indexada em Biblioteca Italiana / Ancient Library (sem arquivo TXT/PDF aberto direto no Archive.org no momento).",
+        sources: [],
+        translationUrl: null
+      },
+      {
+        period: "01-proto-reformadores",
+        author: "Wessel Gansfort (1419–1489)",
+        title: "Wessel Gansfort: Life and Writings",
+        year: "Séc. XV (Ed. 1917)",
+        language: "Latim (Ed. Inglês 1917)",
+        focus: "teologia",
+        genre: "biografia",
+        summary: "Precursor holandês elogiado por Lutero, enfatizando o ensino direto do Espírito Santo no coração dos fiéis e a liberdade espiritual acima de decretos humanos.",
+        sources: [
+          { label: "Vol. 2 Traduções (IA)", url: "https://archive.org/details/lifewritings02gans" },
+          { label: "Vol. 2 Texto (IA)", url: "https://archive.org/details/wesselgansfortli02gans" }
+        ],
+        translationUrl: "01-proto-reformadores/1-5-wessel-gansfort.html"
+      },
+      {
+        period: "01-proto-reformadores",
+        author: "Valdenses do Piemonte (por Sir Samuel Morland)",
+        title: "The History of the Evangelical Churches of the Valleys of Piemont",
+        year: "Ed. 1658",
+        language: "Inglês / Francês / Latim",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Compilação documental preservando manuscritos antigos dos Valdenses, o ministério itinerante dos Barbes, livramentos providenciais e perseverança sustentada pelo Espírito.",
+        sources: [
+          { label: "Edição 1658 (IA)", url: "https://archive.org/details/historyofevangel00morl" }
+        ],
+        translationUrl: "01-proto-reformadores/1-6-valdenses-samuel-morland.html"
+      },
+      {
+        period: "01-proto-reformadores",
+        author: "John Foxe (1516–1587)",
+        title: "Acts and Monuments (Foxe's Book of Martyrs)",
+        year: "1563–1583",
+        language: "Inglês / Latim",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Grande crônica protestante com relatos de declarações proféticas, discernimentos e consolações extraordinárias do Espírito dos Lollards e Hus até os mártires da Reforma inglesa.",
+        sources: [
+          { label: "TAMO (Univ. Sheffield)", url: "https://www.johnfoxe.org" },
+          { label: "Vol. 1 Townsend (IA)", url: "https://archive.org/details/actsmonumentsofj01foxe" }
+        ],
+        translationUrl: "01-proto-reformadores/1-7-john-foxe-acts-and-monuments.html"
+      },
+
+      // 02. Reforma do Século XVI
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Martinho Lutero (1483–1546)",
+        title: "Table Talk (Tischreden) & Relatos de Oração de Cura",
+        year: "1566 (Ed. Hazlitt 1872)",
+        language: "Alemão / Latim (Ed. Inglês)",
+        focus: "manifestacoes",
+        genre: "tratado",
+        summary: "Reúne declarações de Lutero sobre os dons do Espírito Santo, o poder da oração de fé na cura de enfermos (episódios de Melanchthon e Myconius) e a ação direta de Deus na Reforma.",
+        sources: [
+          { label: "CCEL (Texto Completo)", url: "http://www.ccel.org/ccel/luther/tabletalk.html" },
+          { label: "Internet Archive (1872)", url: "https://archive.org/details/tabletalkofmarti1872luth" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-1-martinho-lutero-table-talk.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Ulrico Zuínglio (1484–1531)",
+        title: "Of the Clarity and Certainty of the Word of God & A Prophezei",
+        year: "1522 / 1525",
+        language: "Alemão / Latim (Ed. Inglês 1901)",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Defende a iluminação soberana e certa do Espírito no coração do crente para compreender a Palavra, lançando a base da 'Prophezei' de Zurique inspirada em 1 Coríntios 14.",
+        sources: [
+          { label: "Selected Works (Princeton / IA)", url: "https://archive.org/details/selectedworksofh00zwin" },
+          { label: "Selected Works (Toronto / IA)", url: "https://archive.org/details/translationsrepr01pennuoft" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-2-ulrico-zwinglio-clareza-da-palavra.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Heinrich Bullinger (1504–1575)",
+        title: "The Decades (Sermonum Decades)",
+        year: "1549–1551",
+        language: "Latim / Inglês (Parker Society)",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Trata extensamente do ofício e dom de profecia, do Espírito Santo como mestre da Igreja e do exercício da interpretação profética na congregação segundo o padrão apostólico.",
+        sources: [
+          { label: "Decades Vol. 1–2 (IA)", url: "https://archive.org/details/decadesofhenrybu0000bull_n6r5" },
+          { label: "Década IV (IA)", url: "https://archive.org/details/decadesofhenrybu04bulluoft" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-3-heinrich-bullinger-decades.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "João Calvino (1509–1564)",
+        title: "Comentário sobre 1 Coríntios (Capítulos 12–14)",
+        year: "1546",
+        language: "Latim (Ed. CCEL Inglês)",
+        focus: "teologia",
+        genre: "exegese",
+        summary: "Exegese positiva dos dons espirituais (1 Co 12), da superioridade do amor (1 Co 13) e da preeminência do dom de profecia (1 Co 14) para edificação, exortação e consolação da Igreja.",
+        sources: [
+          { label: "CCEL (calcom39)", url: "http://www.ccel.org/ccel/calvin/calcom39.html" },
+          { label: "1 Coríntios CTS Vol. 1 (IA)", url: "https://archive.org/details/commentaryonepis01calv" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-4-joao-calvino-1-corintios-12-14.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "João Calvino (1509–1564)",
+        title: "Comentário sobre Efésios (Passagem de Efésios 4:11)",
+        year: "1548",
+        language: "Latim (Ed. CCEL Inglês)",
+        focus: "continuacionismo",
+        genre: "exegese",
+        summary: "Define os profetas neotestamentários tanto como intérpretes singulares quanto como portadores de revelações especiais, admitindo que Deus pode suscitar dons extraordinários conforme a necessidade da Igreja.",
+        sources: [
+          { label: "CCEL (calcom41)", url: "http://www.ccel.org/ccel/calvin/calcom41.html" },
+          { label: "Gálatas e Efésios CTS (IA)", url: "https://archive.org/details/commentariesonga00calvuoft" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-5-joao-calvino-efesios-4.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Pedro Mártir Vermigli (1499–1562)",
+        title: "Loci Communes: De Prophetia & De Miraculis",
+        year: "1576 / 1623",
+        language: "Latim (Ed. 1623)",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Analisa sistematicamente o dom de profecia, as revelações divinas, o discernimento dos espíritos (1 Ts 5:20–21) e o exercício ordenado dos dons na assembleia cristã.",
+        sources: [
+          { label: "Loci Communes Latim 1623 (IA)", url: "https://archive.org/details/bub_gb_kbVYd83JdGgC" },
+          { label: "Edição Inglesa 1583 (IA)", url: "https://archive.org/details/bim_early-english-books-1475-1640_the-common-places-of-_vermigli-pietro-martine_1583" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-6-pedro-martir-vermigli-common-places.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "John Knox (c. 1514–1572)",
+        title: "The History of the Reformation in Scotland",
+        year: "c. 1566",
+        language: "Inglês / Escocês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Registra predições e discernimentos proféticos explícitos de George Wishart e do próprio John Knox, compreendidos como confirmações extraordinárias do Espírito na Reforma escocesa.",
+        sources: [
+          { label: "Edição Aberta Completa (IA)", url: "https://archive.org/details/historyofreforma01knox" },
+          { label: "CCEL (Texto Completo)", url: "https://ccel.org/ccel/knox/history_reformation" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-7-john-knox-reforma-escocia.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Filipe Melanchthon (1497–1560)",
+        title: "Loci Communes: O Dom do Espírito Santo",
+        year: "1521 (Ed. 1864)",
+        language: "Latim",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Expõe o conhecimento das Escrituras como 'profecia e sopro do Espírito', distinguindo entre graça e o Dom pessoal do Espírito Santo derramado nos corações.",
+        sources: [
+          { label: "Loci Communes Latim (IA)", url: "https://archive.org/details/bub_gb_y7M_AAAAYAAJ" },
+          { label: "Loci Communes 1555 (IA — Empréstimo)", url: "https://archive.org/details/melanchthononchr0000mela" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-8-filipe-melanchthon.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Martin Bucer (1491–1551)",
+        title: "De Regno Christi",
+        year: "1550",
+        language: "Latim / Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Articula a edificação do Reino de Cristo pelos dons distribuídos pelo Espírito a todos os membros, defendendo o ministério profético comunitário em Estrasburgo.",
+        note: "Aguardando fonte textual aberta com OCR legível (edição de 1577 em PDF sem camada de texto; edições IA em empréstimo controlado).",
+        sources: [
+          { label: "De Regno Christi 1577 (PDF IA)", url: "https://archive.org/details/BUCER_de_regno_christi_1577_latin" },
+          { label: "De Regno Christi (IA — Empréstimo)", url: "https://archive.org/details/deregnochristi0000buce" }
+        ],
+        translationUrl: null
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Teodoro de Beza (1519–1605)",
+        title: "The Life of John Calvin",
+        year: "1564 (Ed. 1836)",
+        language: "Francês / Latim (Ed. Inglês)",
+        focus: "teologia",
+        genre: "biografia",
+        summary: "Biografia escrita pelo sucessor de Calvino ressaltando os dons espirituais concedidos aos reformadores, a vocação profética de Farel e a direção providencial do Espírito.",
+        sources: [
+          { label: "Edição 1836 Sibson (IA)", url: "https://archive.org/details/lifeofjohncalvi00bz" },
+          { label: "NYPL Digitization (IA)", url: "https://archive.org/details/lifeofjohncalvin00bz" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-10-teodoro-de-beza.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Hugh Latimer (c. 1487–1555)",
+        title: "Sermons and Remains of Hugh Latimer",
+        year: "Ed. Parker Society (1844–1845)",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "tratado",
+        summary: "Sermões de tom profético na Reforma inglesa, suas três orações proféticas em Oxford e o testemunho de fortaleza pelo Espírito até o martírio.",
+        sources: [
+          { label: "Parker Society (IA)", url: "https://archive.org/details/sermonsedforthep32latiuoft" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-11-hugh-latimer-sermoes.html"
+      },
+      {
+        period: "02-reforma-sec-xvi",
+        author: "Robert Bruce of Kinnaird (1554–1631)",
+        title: "Sermons by the Rev. Robert Bruce & Life by Robert Wodrow",
+        year: "1590–1591 (Ed. 1843)",
+        language: "Inglês / Escocês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Sucessor de Knox em Edimburgo; o apêndice de Wodrow preserva episódios de impressões proféticas, discernimento sobrenatural de corações, curas e unção sensível do Espírito.",
+        sources: [
+          { label: "Wodrow Society 1843 (IA)", url: "https://archive.org/details/sermons00bruc" }
+        ],
+        translationUrl: "02-reforma-sec-xvi/2-12-robert-bruce-sermoes.html"
+      },
+
+      // 03. Puritanos, Covenanters e Reformados do Séc. XVII
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "William Perkins (1558–1602)",
+        title: "The Arte of Prophecying (Prophetica)",
+        year: "1592 / 1607",
+        language: "Latim / Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Tratado clássico puritano que define o ministério da Palavra em termos de profecia (1 Co 14; 2 Pe 1:19-21), enfatizando a unção e iluminação indispensáveis do Espírito Santo.",
+        sources: [
+          { label: "Works Vol. 1 (IA)", url: "https://archive.org/details/works-of-william-perkins-vol-1-of-3" },
+          { label: "The Arte of Prophecying 1607 (IA)", url: "https://archive.org/details/bim_early-english-books-1475-1640_the-arte-of-prophecying_perkins-william_1607" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-1-william-perkins-arte-de-profetizar.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Welsh of Ayr (c. 1568–1622)",
+        title: "The History of the Life and Sufferings of Mr. John Welsh",
+        year: "Ed. 1845 / 1866",
+        language: "Inglês / Escocês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Relata vigílias de oração extática com luz celestial, palavras de conhecimento, predições precisas na Escócia e na França e casos notáveis de cura em resposta à oração.",
+        sources: [
+          { label: "Select Biographies Vol. 1 (IA)", url: "https://archive.org/details/selectbiographies01twee" },
+          { label: "Life of John Welsh (1866 / IA)", url: "https://archive.org/details/lifejohnwelshmi00andegoog" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-2-john-welsh-de-ayr.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Livingston (1603–1672)",
+        title: "A Brief Historical Relation of the Life of Mr. John Livingstoun",
+        year: "Ed. 1845 (pp. 127–197)",
+        language: "Inglês / Escocês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Relato em primeira mão do derramamento extraordinário do Espírito Santo no avivamento de Kirk of Shotts (1630), com centenas de conversões num único sermão após noite de oração.",
+        sources: [
+          { label: "Select Biographies Vol. 1 (IA)", url: "https://archive.org/details/selectbiographies01twee" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-3-john-livingston-kirk-of-shotts.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Samuel Rutherford (1600–1661)",
+        title: "Letters of Samuel Rutherford (Cartas do Exílio em Aberdeen)",
+        year: "1664 (Ed. Andrew Bonar)",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "carta",
+        summary: "Cartas que descrevem visitações sensíveis e arrebatadoras do Espírito Santo, certezas proféticas sobre o futuro da Igreja da Escócia e comunhão intensa com Cristo.",
+        sources: [
+          { label: "CCEL (Letters)", url: "http://www.ccel.org/ccel/rutherford/letters.html" },
+          { label: "Edições Bonar (IA)", url: "https://archive.org/search.php?query=Letters%20of%20Samuel%20Rutherford%20Bonar" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-4-samuel-rutherford-cartas.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Rogers (1627–c. 1665)",
+        title: "Ohel or Beth-shemesh: A Tabernacle for the Sun",
+        year: "1653",
+        language: "Inglês",
+        focus: "continuacionismo",
+        genre: "tratado",
+        summary: "Obra puritana independente que defende explicitamente a continuidade de profecias, visões, sonhos e experiências imediatas do Espírito, reunindo testemunhos de membros em Dublin e Londres.",
+        note: "Aguardando fonte textual aberta direta (disponível apenas em coleções EEBO/HathiTrust fechadas).",
+        sources: [],
+        translationUrl: null
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Alexander Peden, Donald Cargill & Richard Cameron (por Patrick Walker)",
+        title: "Six Saints of the Covenant / Biographia Presbyteriana",
+        year: "Ed. 1827 / 1901",
+        language: "Inglês / Escocês",
+        focus: "continuacionismo",
+        genre: "biografia",
+        summary: "Registra profecias detalhadas de Peden ('Peden, o Profeta'), Cargill e Cameron durante os 'Killing Times', livramentos miraculosos e a defesa da luz profética concedida aos mártires.",
+        sources: [
+          { label: "Six Saints Vol. 1 (IA)", url: "https://archive.org/details/cu31924092462237" },
+          { label: "Six Saints Vol. 2 (IA)", url: "https://archive.org/details/sixsaintscovena02walkgoog" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-6-peden-cargill-cameron-six-saints.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Robert Fleming (1630–1694)",
+        title: "The Fulfilling of the Scripture (Completa em 3 Partes)",
+        year: "1669",
+        language: "Inglês",
+        focus: "continuacionismo",
+        genre: "tratado",
+        summary: "Obra reformada monumental documentando profecias cumpridas, curas após oração, palavras de conhecimento e respostas extraordinárias entre reformadores e presbiterianos.",
+        sources: [
+          { label: "Completa 3 Partes (IA)", url: "https://archive.org/details/fulfcri00flem" },
+          { label: "Vol. 1 Ed. 1845 (IA)", url: "https://archive.org/details/fulfillingofscrem" },
+          { label: "Edição 1840 (IA)", url: "https://archive.org/details/fulfillingofscri01flem" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-7-robert-fleming-fulfilling-of-scripture.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Thomas Goodwin (1600–1680)",
+        title: "Exposition of Ephesians (Efésios 1:13–14, Works Vol. 1)",
+        year: "Séc. XVII (Ed. Nichol)",
+        language: "Inglês",
+        focus: "continuacionismo",
+        genre: "exegese",
+        summary: "Defende o 'selo imediato do Espírito Santo' em Efésios 1:13 como uma operação sobrenatural e direta do Espírito distinta da fé inicial e além do mero raciocínio discursivo.",
+        sources: [
+          { label: "Works Vol. 1 (IA)", url: "https://archive.org/details/worksofthomasgoo01good" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-8-thomas-goodwin-efesios-1.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Thomas Goodwin (1600–1680)",
+        title: "The Work of the Holy Ghost in Our Salvation (Works Vol. 6)",
+        year: "Séc. XVII (Ed. Nichol)",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Tratado pneumatológico clássico que exalta a pessoa, a plenitude e a distribuição dos dons e operações espirituais na Igreja e no crente.",
+        sources: [
+          { label: "Works Vol. 6 (IA)", url: "https://archive.org/details/goodwinsworks06gooduoft" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-9-thomas-goodwin-obra-do-espirito.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Owen (1616–1683)",
+        title: "A Discourse of Spiritual Gifts (Pneumatologia, Livro IX)",
+        year: "1693",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Exposição sistemática de 1 Coríntios 12–14 e Efésios 4. Valoriza fortemente os dons espirituais para a edificação da Igreja, analisa a profecia e reconhece a liberdade soberana de Deus para ações extraordinárias.",
+        sources: [
+          { label: "Two Discourses 1792 (IA)", url: "https://archive.org/details/bim_eighteenth-century_two-discourses-concernin_owen-john_1792" },
+          { label: "CCEL (Pneumatologia)", url: "https://ccel.org/ccel/owen/pneum" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-10-john-owen-dons-espirituais.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Flavel (1627–1691)",
+        title: "The Mystery of Providence (Divine Conduct)",
+        year: "1678",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "tratado",
+        summary: "Inclui relatos verificados de impressões espirituais extraordinárias, sonhos providenciais, respostas imediatas de oração e experiências de arrebatamento espiritual.",
+        sources: [
+          { label: "Internet Archive", url: "https://archive.org/details/divineconductorm00flavuoft" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-11-john-flavel-misterio-da-providencia.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Richard Baxter (1615–1691)",
+        title: "The Certainty of the Worlds of Spirits & Reliquiae Baxterianae",
+        year: "1691 / 1696",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Compila testemunhos documentados de manifestações sobrenaturais, curas físicas extraordinárias em resposta à oração e discernimento espiritual contra o ceticismo.",
+        sources: [
+          { label: "Certainty of Worlds (IA)", url: "https://archive.org/details/certaintyofworld00baxt" },
+          { label: "Reliquiae Baxterianae (IA)", url: "https://archive.org/details/reliquibaxterian00baxt" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-12-richard-baxter-mundo-dos-espiritos.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Cotton Mather (1663–1728)",
+        title: "Magnalia Christi Americana (esp. Livro VI — Thaumaturgus)",
+        year: "1702",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "História eclesiástica dos puritanos da Nova Inglaterra com numerosos relatos de impressões proféticas, curas após jejum e oração e livramentos prodigiosos.",
+        sources: [
+          { label: "Edição 1702 (IA)", url: "https://archive.org/details/magnaliachristia00math" },
+          { label: "Vol. 1 Ed. 1853 (IA)", url: "https://archive.org/details/magnaliachrist01math" },
+          { label: "Vol. 2 Ed. 1853 (IA)", url: "https://archive.org/details/magnaliachristia02byumath" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-13-cotton-mather-magnalia-thaumaturgus.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Richard Sibbes (1577–1635)",
+        title: "A Fountain Sealed (Works, Vol. 5)",
+        year: "1637 (Ed. 1862)",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Série clássica sobre Efésios 4:30 descrevendo o selamento do Espírito Santo como experiência viva e perceptível, exortando a não entristecer nem apagar as operações do Espírito.",
+        sources: [
+          { label: "Complete Works Vol. 5 (IA)", url: "https://archive.org/details/completeworkso05sibb" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-14-richard-sibbes-fonte-selada.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Thomas Brooks (1608–1680)",
+        title: "Heaven on Earth (Complete Works, Vol. 2)",
+        year: "1654",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Tratado puritano sobre a plena segurança e o testemunho direto do Espírito Santo, defendendo a realidade de visitações consoladoras e manifestações espirituais profundas.",
+        sources: [
+          { label: "Complete Works Vol. 2 (IA)", url: "https://archive.org/details/completeworksoft02broo_0" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-15-thomas-brooks-ceu-na-terra.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Bunyan (1628–1688)",
+        title: "Grace Abounding to the Chief of Sinners",
+        year: "1666",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Autobiografia espiritual relatando como passagens bíblicas vinham à sua alma com poder imediato e sobrenatural do Espírito, além de discernimentos na prisão de Bedford.",
+        sources: [
+          { label: "CCEL (Texto Completo)", url: "https://www.ccel.org/ccel/bunyan/abounding.html" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-16-john-bunyan-graca-abundante.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Howe (1630–1705)",
+        title: "The Prosperous State of the Christian Interest by a Plentiful Effusion of the Holy Spirit",
+        year: "1678 (Ed. 1726)",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Quinze sermões sobre Ezequiel 39:29 projetando uma era futura de derramamento extraordinariamente abundante do Espírito Santo sobre a Igreja antes do fim dos tempos.",
+        sources: [
+          { label: "Posthumous Sermons Ezek. 39:29 (IA)", url: "https://archive.org/details/posthumousworks00howegoog" },
+          { label: "Works of John Howe Vol. 1 (IA)", url: "https://archive.org/details/worksofjohnhowem01howe" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-17-john-howe-efusao-do-espirito.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "James Durham (1622–1658)",
+        title: "A Commentary upon the Book of the Revelation",
+        year: "1658",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "exegese",
+        summary: "Comentário presbiteriano escocês que dedica digressões ricas à natureza da profecia, à interpretação das visões e ao testemunho sustentado pelo Espírito na Igreja.",
+        sources: [
+          { label: "Commentary (IA)", url: "https://archive.org/details/commentarieuponb00durh" },
+          { label: "Edição 1658 (IA)", url: "https://archive.org/details/IA40313001-13" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-18-james-durham-apocalipse-profecia.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Increase Mather (1639–1723)",
+        title: "An Essay for the Recording of Illustrious Providences (Remarkable Providences)",
+        year: "1684",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Coleta relatos verificados na Nova Inglaterra de livramentos miraculosos, respostas imediatas de oração em tempestades e enfermidades e sonhos proféticos.",
+        sources: [
+          { label: "Edição 1856 (IA)", url: "https://archive.org/details/remarkableprovid00math" },
+          { label: "Edição 1890 (IA)", url: "https://archive.org/details/remarkableprovid00math_0" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-19-increase-mather-providencias-ilustres.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Pierre Jurieu (1637–1713)",
+        title: "The Accomplishment of the Scripture Prophecies",
+        year: "1687",
+        language: "Francês (Ed. Inglês 1687)",
+        focus: "continuacionismo",
+        genre: "tratado",
+        summary: "Teólogo reformado huguenote que defendeu a legitimidade das manifestações proféticas entre os protestantes franceses perseguidos como sinais da libertação vindoura da Igreja.",
+        sources: [
+          { label: "Edição 1687 (IA)", url: "https://archive.org/details/accomplishmentof00juri" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-20-pierre-jurieu-cumprimento-das-profecias.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Maximilien Misson (compilador, 1707)",
+        title: "A Cry from the Desert (Le Théâtre Sacré des Cévennes)",
+        year: "1707 (Ed. 1847)",
+        language: "Francês / Inglês",
+        focus: "continuacionismo",
+        genre: "biografia",
+        summary: "Depoimentos juramentados de refugiados huguenotes reformados sobre o dom de profecia, predições cumpridas, línguas e curas entre os protestantes das Cévennes.",
+        sources: [
+          { label: "Le Théâtre Sacré (Ed. 1847 / IA)", url: "https://archive.org/details/lesprophtespro00missuoft" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-21-maximilien-misson-teatro-sagrado-cevennes.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Wilhelmus à Brakel (1635–1711)",
+        title: "The Christian's Reasonable Service (De Redelijke Godsdienst)",
+        year: "1700",
+        language: "Holandês (Ed. Inglês)",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Obra máxima da Nadere Reformatie holandesa, apresentando pneumatologia experiencial rica sobre a habitação do Espírito, os dons na Igreja e o testemunho interior.",
+        note: "Aguardando fonte textual aberta direta (disponível apenas sob empréstimo digital fechado no Internet Archive).",
+        sources: [
+          { label: "4 Vols. Empréstimo (IA)", url: "https://archive.org/details/christiansreason0000brak" }
+        ],
+        translationUrl: null
+      },
+
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Flavel (c. 1630–1691)",
+        title: "Pneumatologia — a jornada a cavalo e o testemunho imediato do Espírito",
+        year: "1698",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Relato citado por Martyn Lloyd-Jones: antegozo do céu e testemunho do Espírito distinto da água e do sangue.",
+        sources: [
+          { label: "Pneumatologia, ed. 1794 (IA)", url: "https://archive.org/details/bim_eighteenth-century_pneumatologia-a-treatise_flavel-john_1794" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-23-john-flavel-pneumatologia-gozo-do-ceu.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Howe (1630–1705)",
+        title: "Registros íntimos de 1689 e 1704 (em Rogers, Life of Howe)",
+        year: "1689 / 1704",
+        language: "Latim / Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Memorandos pessoais sobre o derramamento do amor de Deus pelo Espírito, citados por Martyn Lloyd-Jones.",
+        sources: [
+          { label: "Life and Character of John Howe (IA)", url: "https://archive.org/details/lifeandcharacte01rogegoog" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-24-john-howe-registro-intimo-1689-1704.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Preston (1587–1628)",
+        title: "The Breast-Plate of Faith and Love — o duplo selo",
+        year: "1630",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "O selo secreto do Espírito e o selo manifesto do fruto de santidade (trecho).",
+        sources: [
+          { label: "Breast-Plate (IA)", url: "https://archive.org/details/offai00pres" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-25-john-preston-couraca-fe-duplo-selo.html"
+      },
+
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "William Guthrie (1620–1665)",
+        title: "The Christian's Great Interest — comunicações especiais de Deus (cap. XI, excerto)",
+        year: "1658",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Selo do Espírito, comunhão, acesso e liberdade diante de Deus, em resposta a quem duvida do estado por faltar-lhe a experiência sensível.",
+        sources: [
+          { label: "Christian's Great Interest (IA)", url: "https://archive.org/details/christiansgreati00guth_0" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-26-william-guthrie-grande-interesse.html"
+      },
+
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "John Livingstone (1603–1672)",
+        title: "Memorable Characteristics — ministros escoceses com dons e providências (excerto)",
+        year: "séc. XVII",
+        language: "Inglês escocês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Knox expulsando espírito mau, profecias cumpridas de John Davidson e provisão providencial a William Aird, em relatos de segunda mão.",
+        sources: [
+          { label: "Select Biographies, Wodrow Society (IA)", url: "https://archive.org/search?query=select+biographies+wodrow+society" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-28-john-livingstone-caracteristicas-memoraveis.html"
+      },
+
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "William Ames (1576–1633)",
+        title: "The Marrow of Sacred Divinity — ministros extraordinários e revelação",
+        year: "1642",
+        language: "Latim (Ed. Inglês)",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Definição puritana clássica do ministério extraordinário, dons do Espírito, visão, sonho, voz viva e êxtase profético.",
+        sources: [
+          { label: "Marrow of Sacred Divinity (IA)", url: "https://archive.org/details/bim_early-english-books-1641-1700_the-marrow-of-sacred-div_ames-william_1642" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-29-william-ames-medula-teologia.html"
+      },
+
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Thomas Watson (c. 1620–1686)",
+        title: "A Body of Practical Divinity — ofício profético de Cristo e selo do Espírito",
+        year: "1692",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "O ensino interior pelo Espírito Santo, a rejeição de revelações contrárias à Palavra e o selo do Espírito como antegozo da glória.",
+        sources: [
+          { label: "Body of Practical Divinity (IA)", url: "https://archive.org/details/bodyofpracticald00wats_1" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-30-thomas-watson-corpo-divindade-pratica.html"
+      },
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Stephen Charnock (1628–1680)",
+        title: "Complete Works — conhecimento espiritual, dom de profecia e milagres",
+        year: "1684",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Distinção entre dom de profecia intelectual e iluminação salvífica do Espírito (1 Co 13:2; Jo 17:3), além da confirmação do Evangelho por profecias e milagres.",
+        sources: [
+          { label: "Complete Works (IA)", url: "https://archive.org/details/completeworksst00chargoog" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-31-stephen-charnock-conhecimento-espiritual-profecia.html"
+      },
+
+      {
+        period: "03-puritanos-e-covenanters-sec-xvii",
+        author: "Samuel Clarke (1599–1682)",
+        title: "The Lives of Sundry Eminent Persons — manifestações e predições",
+        year: "1683",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Relatos biográficos puritanos sobre vigílias de oração, grandes alegrias na prisão de Blackness, predição da guerra civil escocesa e a peste em Ayr.",
+        sources: [
+          { label: "Lives of Sundry Eminent Persons (IA)", url: "https://archive.org/details/livessundryemin00clargoog" }
+        ],
+        translationUrl: "03-puritanos-e-covenanters-sec-xvii/3-32-samuel-clarke-vidas-pessoas-eminentes.html"
+      },
+
+      // 04. Reformados do Século XVIII
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Jonathan Edwards (1703–1758)",
+        title: "The Distinguishing Marks of a Work of the Spirit of God",
+        year: "1741",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Defende o Grande Despertamento argumentando que manifestações extraordinárias sobre o corpo e impressões vívidas não invalidam uma obra do Espírito, estabelecendo critérios bíblicos positivos (1 Jo 4).",
+        sources: [
+          { label: "CCEL (Works Vol. 1)", url: "https://www.ccel.org/ccel/edwards/works1.html" },
+          { label: "Edição 1742 (IA)", url: "https://archive.org/details/bim_eighteenth-century_the-distinguishing-marks_edwards-jonathan_1742_0" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-1-jonathan-edwards-marcas-distintivas.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Jonathan Edwards (1703–1758)",
+        title: "Some Thoughts Concerning the Present Revival of Religion in New England",
+        year: "1742",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "tratado",
+        summary: "Inclui o célebre relato das experiências espirituais extraordinárias de Sarah Edwards e analisa o papel legítimo de impulsos e impressões espirituais no avivamento.",
+        sources: [
+          { label: "CCEL (Works Vol. 1)", url: "https://www.ccel.org/ccel/edwards/works1.html" },
+          { label: "Edição 1742 (IA)", url: "https://archive.org/details/somethought00edwa" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-2-jonathan-edwards-pensamentos-sobre-avivamento.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Jonathan Edwards (1703–1758)",
+        title: "Charity and Its Fruits — Sermão 14 (1 Coríntios 13:8–10)",
+        year: "1738 (pub. 1852)",
+        language: "Inglês",
+        focus: "continuacionismo",
+        genre: "exegese",
+        summary: "Interpreta 'quando vier o que é perfeito' como a consumação eterna e admite explicitamente a possibilidade de Deus conceder dons extraordinários em épocas futuras de grande avivamento antes do fim.",
+        sources: [
+          { label: "Edição 1852 Princeton (IA)", url: "https://archive.org/details/charityitsfruits00edwa" },
+          { label: "Edição 1852 LoC (IA)", url: "https://archive.org/details/charityitsfruits00edw" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-3-jonathan-edwards-caridade-e-seus-frutos.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "George Whitefield (1714–1770)",
+        title: "The Indwelling of the Spirit, the Common Privilege of All Believers & Journals",
+        year: "1739",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "biografia",
+        summary: "Proclama que receber o Espírito Santo em poder e habitação não é privilégio exclusivo dos apóstolos, mas promessa comum aos crentes de todas as gerações.",
+        sources: [
+          { label: "Edição 1739 (IA)", url: "https://archive.org/details/bim_eighteenth-century_the-indwelling-of-the-sp_whitefield-george_1739" },
+          { label: "CCEL (Sermão HTML)", url: "https://www.ccel.org/ccel/whitefield/sermons.i.html" },
+          { label: "Journals (IA)", url: "https://archive.org/details/georgewhitefield0000whit" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-4-george-whitefield-habitacao-do-espirito.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "James Robe (1688–1753) & William McCulloch (1691–1771)",
+        title: "Narratives of the Extraordinary Work of the Spirit of God at Cambuslang & Kilsyth",
+        year: "1742",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Relatos com atestados pastorais dos avivamentos escoceses de 1742, registrando visões espirituais de Cristo, convicções profundas e experiências extraordinárias de consolo.",
+        sources: [
+          { label: "Compilação Macfarlan (IA)", url: "https://archive.org/details/revivalsofeighte00macf" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-5-robe-mcculloch-cambuslang.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "John Howie (1735–1793)",
+        title: "The Scots Worthies (Biographia Scoticana)",
+        year: "1775 (Ed. 1870)",
+        language: "Inglês",
+        focus: "continuacionismo",
+        genre: "biografia",
+        summary: "Compilação clássica que preserva os testemunhos proféticos e carismáticos dos reformadores e Covenanters escoceses, defendendo que Deus os revestiu de espírito de profecia.",
+        sources: [
+          { label: "Edição Carslaw 1870 (IA)", url: "https://archive.org/details/scotsworthiesrev00howi" },
+          { label: "Edição Califórnia (IA)", url: "https://archive.org/details/scotsworthies00howirich" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-6-john-howie-scots-worthies.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "John Gill (1697–1771)",
+        title: "Exposition of the New Testament — 1 Coríntios 12 & 14",
+        year: "1746–1748",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "exegese",
+        summary: "Comentário detalhado do teólogo batista reformado sobre cada dom espiritual de 1 Coríntios 12 e sobre a excelência da profecia e edificação congregacional em 1 Coríntios 14.",
+        sources: [
+          { label: "Edição 1746 Vol. 2 (IA)", url: "https://archive.org/details/bim_eighteenth-century_an-exposition-of-the-new_1746_2" },
+          { label: "1 Coríntios 12 (BST)", url: "https://www.biblestudytools.com/commentaries/john-gill-exposition-of-the-bible/1-corinthians-12.html" },
+          { label: "1 Coríntios 14 (BST)", url: "https://www.biblestudytools.com/commentaries/john-gill-exposition-of-the-bible/1-corinthians-14.html" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-7-john-gill-1-corintios-12-14.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Thomas Boston (1676–1732)",
+        title: "Memoirs of the Life, Time, and Writings of Thomas Boston",
+        year: "1776 (Ed. 1899)",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Autobiografia do teólogo reformado escocês registrando direções imediatas do Espírito na oração e no ministério, impressões espirituais e respostas extraordinárias.",
+        sources: [
+          { label: "Edição 1899 (IA)", url: "https://archive.org/details/memoirsoflifetim00bost" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-8-thomas-boston-memorias.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Ebenezer Erskine (1680–1754) & Ralph Erskine (1685–1752)",
+        title: "The Whole Works (Sermões sobre o Espírito Santo)",
+        year: "Séc. XVIII",
+        language: "Inglês",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Fundadores da Igreja da Secessão na Escócia; pregaram extensamente sobre a promessa do Espírito Santo, a unção profética de Cristo à Igreja e o avivamento evangélico.",
+        sources: [
+          { label: "Ebenezer Erskine Vol. 1 (IA)", url: "https://archive.org/details/wholeworksoflate01ersk" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-9-ebenezer-erskine-sermoes-espirito.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Howell Harris (1714–1773)",
+        title: "A Brief Account of the Life of Howell Harris",
+        year: "1791",
+        language: "Inglês / Galês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Líder do Avivamento Metodista Calvinista no País de Gales, relatando efusões arrebatadoras do Espírito, visões interiores da glória de Cristo e discernimentos espirituais.",
+        sources: [
+          { label: "Edição 1791 (IA)", url: "https://archive.org/details/abriefaccountli00harrgoog" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-10-howell-harris-avivamento-gales.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Daniel Rowland (1713–1790)",
+        title: "Eight Sermons Upon Practical Subjects (Llangeitho)",
+        year: "1774",
+        language: "Galês (Ed. Inglês 1774)",
+        focus: "teologia",
+        genre: "tratado",
+        summary: "Pregador calvinista galês de Llangeitho cujo ministério foi marcado por manifestações extraordinárias de júbilo e poder do Espírito sobre a congregação.",
+        sources: [
+          { label: "Edição 1774 (IA)", url: "https://archive.org/details/bim_eighteenth-century_eight-sermons-upon-pract_rowland-daniel_1774" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-11-daniel-rowland-sermoes-llangeitho.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "David Brainerd (1718–1747) & Jonathan Edwards",
+        title: "An Account of the Life of David Brainerd",
+        year: "1749",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Diários editados por Jonathan Edwards documentando o derramamento extraordinário do Espírito entre os indígenas em Crossweeksung (1745–1746).",
+        sources: [
+          { label: "Edição 1749 (IA)", url: "https://archive.org/details/accountoflifeofl00brai" },
+          { label: "CCEL (Works Vol. 2)", url: "https://www.ccel.org/ccel/edwards/works2.html" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-12-david-brainerd-crossweeksung.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "Thomas Prince (1687–1758) & Thomas Prince Jr.",
+        title: "The Christian History (1743–1745)",
+        year: "1743–1745",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Primeiro periódico religioso americano, editado por congregacionalistas reformados de Boston para documentar relatos de avivamento e efusões do Espírito na Nova Inglaterra e Escócia.",
+        sources: [
+          { label: "Edição Boston (IA)", url: "https://archive.org/details/christianhistor00unkngoog" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-13-thomas-prince-christian-history.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "John Newton (1725–1807)",
+        title: "An Authentic Narrative (1764) & Cardiphonia (1781)",
+        year: "1764 / 1781",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "carta",
+        summary: "Pastor anglicano calvinista relatando providências prodigiosas, sonhos marcantes, respostas extraordinárias de oração e direção espiritual equilibrada sobre a obra do Espírito.",
+        sources: [
+          { label: "Authentic Narrative (IA)", url: "https://archive.org/details/anauthenticnarr00newtgoog" },
+          { label: "Cardiphonia (IA)", url: "https://archive.org/details/cardiphoniaorut00newt" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-14-john-newton-narrativa-e-cardiphonia.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "John Wesley (1703–1791)",
+        title: "Journal — festa de amor em Fetter Lane (1º jan. 1739)",
+        year: "1739",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Entrada do Diário: o poder de Deus sobre cerca de sessenta irmãos, citada por Martyn Lloyd-Jones.",
+        sources: [
+          { label: "Journal, vol. 2 (IA)", url: "https://archive.org/details/revjohn02wesl" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-15-john-wesley-diario-fetter-lane-1739.html"
+      },
+      {
+        period: "04-reformados-sec-xviii",
+        author: "John Gillies (1712–1796)",
+        title: "Historical Collections — manifestações no avivamento (1739–1742)",
+        year: "1754",
+        language: "Inglês",
+        focus: "manifestacoes",
+        genre: "biografia",
+        summary: "Coletânea presbiteriana contemporânea a Jonathan Edwards com relatos de vigílias de oração, louvor e clamores sob convicção irresistível.",
+        sources: [
+          { label: "Historical Collections, Vol. 2 (IA)", url: "https://archive.org/details/bim_eighteenth-century_historical-collections-r_gillies-john_1754_2" }
+        ],
+        translationUrl: "04-reformados-sec-xviii/4-16-john-gillies-colecoes-historicas.html"
+      }
+    ];
+
+    const periodSelect = document.getElementById("filter-period");
+    const focusSelect = document.getElementById("filter-focus");
+    const genreSelect = document.getElementById("filter-genre");
+    const readingSelect = document.getElementById("filter-reading");
+    const READ_KEY = "profecia_read_v1";
+    const NOTES_KEY = "profecia_notes_v1";
+    let readMap = JSON.parse(localStorage.getItem(READ_KEY) || "{}");
+    let notesMap = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}");
+
+    function workKey(w) { return w.translationUrl || (w.author + "::" + w.title); }
+    function updateReadStats() {
+      const readable = WORKS.filter(w => !!w.translationUrl);
+      const readCount = readable.filter(w => !!readMap[workKey(w)]).length;
+      const pct = readable.length ? Math.round((readCount / readable.length) * 100) : 0;
+      document.getElementById("stat-read-pct").textContent = pct + "%";
+      document.getElementById("stat-read-detail").textContent = `${readCount} de ${readable.length} lidos`;
+      document.getElementById("read-progress-bar").style.width = pct + "%";
+    }
+    window.toggleRead = function(key) {
+      readMap[key] = !readMap[key];
+      localStorage.setItem(READ_KEY, JSON.stringify(readMap));
+      updateReadStats();
+      renderCatalog();
+    };
+    window.toggleNoteBox = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+    };
+    window.saveNote = function(key, val) {
+      if (val.trim()) notesMap[key] = val;
+      else delete notesMap[key];
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notesMap));
+      updateReadStats();
+    };
+    const searchInput = document.getElementById("filter-search");
+    const resetBtn = document.getElementById("btn-reset");
+    const catalogRoot = document.getElementById("catalog-root");
+    const resultsMeta = document.getElementById("results-meta");
+
+    function updateStats() {
+      document.getElementById("stat-total").textContent = WORKS.length;
+      document.getElementById("stat-translated").textContent = WORKS.filter(w => Boolean(w.translationUrl)).length;
+      document.getElementById("stat-proto").textContent = WORKS.filter(w => w.period === "01-proto-reformadores").length;
+      document.getElementById("stat-reforma").textContent = WORKS.filter(w => w.period === "02-reforma-sec-xvi").length;
+      document.getElementById("stat-puritanos").textContent = WORKS.filter(w => w.period === "03-puritanos-e-covenanters-sec-xvii").length;
+      document.getElementById("stat-xviii").textContent = WORKS.filter(w => w.period === "04-reformados-sec-xviii").length;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCatalog() {
+      const selectedPeriod = periodSelect.value;
+      const selectedFocus = focusSelect.value;
+      const selectedGenre = genreSelect.value;
+      const selectedReading = readingSelect.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = WORKS.filter(work => {
+        const k = workKey(work);
+        const isRead = !!readMap[k];
+        const noteText = notesMap[k] || "";
+        if (selectedPeriod !== "all" && work.period !== selectedPeriod) return false;
+        if (selectedFocus !== "all" && work.focus !== selectedFocus) return false;
+        if (selectedGenre !== "all" && work.genre !== selectedGenre) return false;
+        if (selectedReading === "read" && !isRead) return false;
+        if (selectedReading === "unread" && isRead) return false;
+        if (selectedReading === "with-notes" && !noteText.trim()) return false;
+        if (query) {
+          const haystack = `${work.author} ${work.title} ${work.summary} ${work.year} ${work.language} ${noteText}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      resultsMeta.textContent = `Exibindo ${filtered.length} de ${WORKS.length} obras`;
+
+      if (filtered.length === 0) {
+        catalogRoot.innerHTML = `<div class="empty-state"><p>Nenhuma obra encontrada para os filtros selecionados.</p></div>`;
+        return;
+      }
+
+      const sectionsHtml = PERIODS.map(period => {
+        const items = filtered.filter(w => w.period === period.id);
+        if (items.length === 0) return "";
+
+        const cardsHtml = items.map(work => {
+          const focusInfo = FOCUS_META[work.focus];
+          const statusBadge = work.translationUrl
+            ? `<span class="badge badge-status-done">Traduzido</span>`
+            : `<span class="badge badge-status-pending">Aguardando tradução</span>`;
+
+          const sourcesHtml = work.sources.map(src =>
+            `<a class="btn-link" href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.label)} ↗</a>`
+          ).join("");
+
+          const translationHtml = work.translationUrl
+            ? `<a class="btn-link" href="${escapeHtml(work.translationUrl)}">Ler Tradução em Português</a>`
+            : `<span class="btn-translation-disabled">Tradução em PT-BR pendente</span>`;
+
+          const noteHtml = work.note
+            ? `<p class="work-note">${escapeHtml(work.note)}</p>`
+            : "";
+
+          return `
+            <article class="work-card">
+              <div>
+                <div class="card-badges">
+                  <span class="badge ${focusInfo.css}">${escapeHtml(focusInfo.label)}</span>
+                  <span class="badge badge-lang">${escapeHtml(work.language)}</span>
+                  ${statusBadge}
+                </div>
+                <p class="work-author">${escapeHtml(work.author)}</p>
+                <h3 class="work-title">${escapeHtml(work.title)}</h3>
+                <p class="work-meta">Data / Edição: ${escapeHtml(work.year)}</p>
+                <p class="work-summary">${escapeHtml(work.summary)}</p>
+                ${noteHtml}
+              </div>
+              <div class="card-actions">
+                ${sourcesHtml}
+                ${translationHtml}
+                ${work.translationUrl ? `<label style="display:inline-flex;align-items:center;gap:4px;font-size:0.85rem;cursor:pointer;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;background:${readMap[workKey(work)] ? '#dcfce7' : '#fff'};"><input type="checkbox" ${readMap[workKey(work)] ? 'checked' : ''} onchange="toggleRead('${escapeHtml(workKey(work))}')"> Lido</label>` : ''}
+                <button type="button" class="btn-link" onclick="toggleNoteBox('note-${escapeHtml(workKey(work)).replace(/[^a-zA-Z0-9]/g,'_')}')">📝 Nota${notesMap[workKey(work)] ? ' (1)' : ''}</button>
+              </div>
+              <div id="note-${escapeHtml(workKey(work)).replace(/[^a-zA-Z0-9]/g,'_')}" style="display:${notesMap[workKey(work)] ? 'block' : 'none'};margin-top:8px;">
+                <textarea rows="2" placeholder="Suas anotações pessoais (pesquisáveis na busca acima)..." oninput="saveNote('${escapeHtml(workKey(work))}', this.value)" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:0.85rem;">${escapeHtml(notesMap[workKey(work)] || '')}</textarea>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="period-section" id="${period.id}">
+            <div class="period-header">
+              <h2>${escapeHtml(period.title)}</h2>
+              <span class="period-count">${items.length} ${items.length === 1 ? "obra" : "obras"}</span>
+            </div>
+            <div class="cards-grid">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      catalogRoot.innerHTML = sectionsHtml;
+    }
+
+    periodSelect.addEventListener("change", renderCatalog);
+    focusSelect.addEventListener("change", renderCatalog);
+    genreSelect.addEventListener("change", renderCatalog);
+    readingSelect.addEventListener("change", renderCatalog);
+    searchInput.addEventListener("input", renderCatalog);
+    resetBtn.addEventListener("click", () => {
+      periodSelect.value = "all";
+      focusSelect.value = "all";
+      genreSelect.value = "all";
+      readingSelect.value = "all";
+      searchInput.value = "";
+      renderCatalog();
+    });
+
+    updateStats();
+    updateReadStats();
+    renderCatalog();
+  </script>
+</body>
+</html>

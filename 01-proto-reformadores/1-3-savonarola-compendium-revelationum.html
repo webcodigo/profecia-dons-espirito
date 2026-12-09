@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Girolamo Savonarola — Compendium Revelationum (1495)</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .doc-topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .doc-meta-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 2rem;
+    }
+    .doc-meta-box dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.4rem 1rem;
+      font-size: 0.92rem;
+    }
+    .doc-meta-box dt {
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .doc-meta-box dd {
+      margin: 0;
+    }
+    .section-divider {
+      border: 0;
+      border-top: 2px solid var(--border);
+      margin: 2.5rem 0;
+    }
+    .translator-note {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+      padding: 0.8rem 1rem;
+      border-radius: 5px;
+      margin: 1.25rem 0 2rem;
+      color: var(--ink);
+    }
+    .dialogue-turn {
+      margin: 1.25rem 0;
+    }
+    .speaker {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    @media print {
+      .doc-topbar { display: none !important; }
+      .reading-article { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a class="btn-link" href="../index.html">← Voltar ao Catálogo</a>
+      <button type="button" class="btn-reset" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+  </div>
+
+  <main class="reading-container">
+    <article class="reading-article">
+      <span class="eyebrow">1. Proto-Reformadores (Séc. XIV–XV) · Documento 1.3</span>
+      <h1><em>Compêndio de Revelações</em> (<em>Compendio di revelatione</em>, 1495)</h1>
+
+      <div class="doc-meta-box">
+        <dl>
+          <dt>Autor:</dt>
+          <dd>Girolamo Savonarola (1452–1498)</dd>
+          <dt>Obra-base:</dt>
+          <dd><em>Compendio di revelatione dello inutile servo di Iesu Christo Frate Hieronymo da Ferrara dello Ordine de Frati Predicatori</em> (Florença: Lorenzo Morgiani &amp; Giovanni di Magonza, 1º de setembro de 1495)</dd>
+          <dt>Idioma original:</dt>
+          <dd>Italiano renascentista (com citações bíblicas e teológicas em latim)</dd>
+          <dt>Enfoque:</dt>
+          <dd>Continuacionismo / Profecia Preditiva — Natureza e modos da revelação profética e apologia contra os opositores da profecia pós-apostólica</dd>
+          <dt>Fontes originais:</dt>
+          <dd>
+            <a href="https://archive.org/details/compendiodirevel00savo" target="_blank" rel="noopener noreferrer">Internet Archive (Incunábulo 1495, BPL) ↗</a> ·
+            <a href="https://archive.org/details/ita-bnc-in2-00000267-001" target="_blank" rel="noopener noreferrer">Internet Archive (1495, BNCF) ↗</a>
+          </dd>
+        </dl>
+      </div>
+
+      <div class="translator-note">
+        <strong>Comentário Editorial — Nota editorial:</strong> Tradução fiel a partir do texto original impresso em Florença em 1495. Estão traduzidas na íntegra todas as seções doutrinárias, históricas e apologéticas da obra: (I) o Prólogo, a exposição teológica sobre a luz profética e os três modos da revelação divina, o relato das visões e da embaixada a Carlos VIII; (II) o Diálogo completo com o Tentador, no qual Savonarola responde sistematicamente às objeções contra a continuidade do dom de profecia (invocando Amós 3:7, 1 Tessalonicenses 5:20, 1 Coríntios 12, Jeremias, Jonas, Eliseu e os Pais da Igreja); e (III) o Epílogo sobre a distinção entre profecia absoluta e condicional e a defesa final contra os detratores. (A extensa descrição alegórica intermediária da ascensão ao trono mariano — páginas centrais da edição de 1495 — foi resumida em nota de transição para preservar o foco integral na teologia da profecia e nas revelações principais.)
+      </div>
+
+      <div class="source-text-banner">📜 Texto Original (Tradução Integral / Selecionada da Fonte Primária)</div>
+
+      <!-- PARTE I -->
+      <section id="parte-1">
+        <h2>Parte I — Prólogo, Natureza da Luz Profética e Primeiras Visões</h2>
+
+        <p><strong>Jesus, Maria.</strong> Ainda que por longo tempo e de muitos modos, por inspiração divina, eu tenha predito muitas coisas futuras; todavia, considerando a sentença de nosso Salvador Cristo Jesus, que diz: <em>“Não deis aos cães o que é santo, nem lanceis as vossas pérolas diante dos porcos, para que não as calcem com os pés e, voltando-se, vos despedacem”</em> (Mt 7:6), sempre fui sóbrio no falar e não me estendi além do que me pareceu ser necessário à salvação dos homens; de sorte que as nossas conclusões foram poucas, embora tenham sido muitas as provas, exortações e persuasões para fazê-las crer — guardando sempre em segredo o modo, a multidão das visões e muitas outras revelações que jamais disse, não tendo sido inspirado a dizê-las, nem me parecendo necessário à salvação, nem estando ainda dispostos os homens a crê-las.</p>
+
+        <p>Agora, constrangido pela necessidade, movi-me a escrever as coisas futuras — sobretudo as mais principais e de maior importância — que publicamente tenho pregado; tanto porque muitos, tendo-se esforçado por escrever enquanto eu pregava atualmente, não recolheram plenamente a verdade, mas mui interrompidamente e também com muitas falsidades, não podendo eles correr tanto com a pena quanto eu corria com a língua; quanto porque alguns outros, ou por não terem me entendido ou por malícia, semearam no povo o que eu não disse, ou diminuíram o que eu disse, e também alguma vez o deturparam. Esforçar-me-ei, pois, por reduzir em brevidade tudo o que disse em público acerca das coisas futuras, deixando o modo como as recebi e as provas das Sagradas Escrituras que lhes apliquei — descrevendo porém plenamente aquela visão da oitava da Anunciação, por ter sido escrita imperfeitamente por muitos e enviada a diversos lugares. E isto principalmente me incitou a escrever pela honra de Deus, a fim de que as suas coisas não venham a cair em escárnio, sobretudo tendo-me sido dito que essas nossas coisas, assim incorretas e cheias de erros, seriam postas na imprensa e publicadas por toda parte. E, para que de nenhum modo possam ser viciadas e distorcidas, publiquei-as tanto em latim quanto em língua vulgar, pois assim serão mais cômodas a cada um. Rogando a todos os homens e mulheres que as lerem que, se ouvirem dizer que eu preguei outras coisas no tempo passado até o presente dia em que foi composto este livrinho além daquelas que nele estão escritas, não lhes deem crédito; porque os nossos amigos tíbios e sábios deste mundo atribuíram-me muitas coisas falsas, tanto dentro de Florença quanto fora — embora mais fora do que dentro. Sei, porém, que mesmo estas coisas assim escritas serão diversamente interpretadas, conforme aquilo de Daniel XII: <em>“Muitos passarão e multiplicar-se-á a ciência”</em>, isto é, a opinião; e por muitos também serão escarnecidas. Todavia, quem as ler com simplicidade de coração, creio que será iluminado pela verdade e produzirá algum bom fruto, porque está escrito: <em>“Com os simples é a sua conversação”</em> (Pv 3:32); e novamente: <em>“Escondeste estas coisas aos sábios e entendidos, e as revelaste aos pequeninos”</em> (Mt 11:25).</p>
+
+        <h3>Como os Profetas Aprendem de Deus</h3>
+
+        <p>Mas, antes que eu entre na narração das coisas que temos a dizer, parece-me necessário, para inteligência delas, declarar brevemente o modo das revelações proféticas, a fim de que cada um entenda como os profetas aprendem de Deus aquilo que pregam ao povo. Porque, portanto, como está escrito no Primeiro Livro dos Reis, capítulo IX: <em>“Aquele que hoje se chama profeta chamava-se antigamente vidente”</em> (1 Sm 9:9), profeta propriamente é chamado aquele que vê coisas distantes do conhecimento natural de toda criatura — ainda que o profeta também aprenda, mediante a luz da profecia, muitas coisas que não estão distantes do conhecimento humano, porque aquela luz pode estender-se a todas as coisas, tanto humanas quanto divinas. Distantes do conhecimento natural de toda criatura são as coisas futuras contingentes, sobretudo aquelas que procedem do livre-arbítrio, as quais em si mesmas não podem ser conhecidas nem pelos homens nem por qualquer outra criatura, porque não estão presentes senão à eternidade, que abraça todo o tempo. Nem podem tampouco ser conhecidas pela criatura racional ou intelectual em suas causas; porque, sendo as causas indiferentes a produzi-las ou não produzi-las, não pode o intelecto criado ver para que parte essas causas se inclinarão. E por isso todas as artes divinatórias são reprovadas pelas Escrituras e pelos Cânones — à frente das quais está a astrologia judiciária —, porque conhecer as coisas futuras contingentes é propriedade da sabedoria divina, diante da qual está presente toda coisa, pretérita, presente e futura, conforme está escrito: <em>“Todas as coisas estão nuas e abertas aos seus olhos”</em> (Hb 4:13).</p>
+
+        <aside class="margin-note"><span class="margin-tag">Natureza da Luz Profética</span>Savonarola distingue dois atos divinos na profecia: a infusão de uma luz sobrenatural de certeza e a apresentação do objeto (ao intelecto, imaginação ou sentidos).</aside>
+        <p>Logo, as coisas futuras contingentes não se podem conhecer por nenhuma luz natural; mas somente Deus é aquele que as conhece na eternidade da sua luz, e somente dele as aprendem aqueles aos quais ele se digna revelá-las. Nessa revelação faz duas coisas: uma é que <mark class="spirit-highlight"><strong>infunde uma luz sobrenatural no profeta</strong>, a qual luz é uma certa participação da sua eternidade, pela qual o profeta julga acerca daquilo que lhe é revelado duas coisas: isto é, que são verdadeiras e que provêm de Deus.</mark> E é de tanta eficácia esta luz que torna o profeta tão certo dessas duas coisas quanto a luz natural torna certos os filósofos dos primeiros princípios das ciências, e quanto também torna certo a qualquer homem que dois e dois são quatro. A outra coisa que Deus faz nesta revelação é que propõe distintamente ao profeta aquilo que quer que conheça e preanuncie; e isto faz de muitos modos, conforme está escrito em Oséias, capítulo XII: <em>“Falei sobre os profetas, e multipliquei as visões, e pela mão dos profetas fui representado por semelhanças”</em> (Os 12:10). Alguma vez, aquilo que há de preanunciar esse profeta, ele lho infunde no intelecto sem outra visão imaginária, do modo como infundiu a sabedoria a Salomão, e deste modo profetizou o profeta Davi. Outras vezes, forma na imaginação diversas figuras e visões imaginárias, as quais significam aquilo que há de entender e preanunciar o profeta; e ele, pela luz sobredita, entende toda a significação das ditas visões — de outro modo não poderia chamar-se profeta. Por isso está escrito em Daniel, capítulo X: <em>“É necessária inteligência na visão”</em> (Dn 10:1). E muitas vezes nessas visões ouve dentro de si pronunciarem-se diversas palavras por diversas pessoas representadas à sua mente; as quais palavras sabe, mediante a luz sobredita, que procedem de Deus pelo ministério dos anjos. Outras vezes Deus propõe aos sentidos exteriores — sobretudo aos olhos — coisas significativas daquilo que se há de manifestar, como se lê em Daniel, capítulo V, acerca da mão que escreveu na parede diante dos olhos de Baltasar: <em>Mane, Techel, Phares</em>; as quais palavras viu o profeta Daniel com os olhos exteriores e interpretou-as com luz interior. E é de notar que estas aparições exteriores, e também as imaginárias, Deus as faz pelo ministério angélico, como diz São Dionísio no livro <em>De Caelesti Hierarchia</em>, porque tudo o que é de Deus é ordenado, segundo aquilo do Apóstolo: <em>“As coisas que são de Deus são ordenadas”</em> (Rm 13:1). E a ordem da sua sabedoria é dispor as coisas ínfimas pelas médias e as médias pelas supremas. Sendo pois os anjos medianeiros entre Deus e os homens, as iluminações proféticas vêm de Deus por meio dos espíritos angélicos, os quais não somente por dentro iluminam e movem a fantasia a diversas aparições, mas também falam dentro dos profetas, aos quais também aparecem por fora muitas vezes em forma humana, e anunciam-lhes as coisas futuras, e instruem-nos sobre muitas coisas que têm de fazer; e pela luz sobredita os profetas conhecem claramente que aquelas aparições são angélicas, e que o que eles falam é verdadeiro e procede da divina sabedoria. <mark class="spirit-highlight">Nestes três modos temos recebido e conhecido as coisas futuras — algumas em um, algumas noutro; ainda que, em qualquer destes modos em que eu as tenha tido, sempre fui certificado da verdade pela luz sobredita.</mark></p>
+
+        <h3>O Chamado a Florença e as Conclusões Pregadas (1489–1494)</h3>
+
+        <aside class="margin-note"><span class="margin-tag">Princípio de Amós 3:7</span>Fundamento bíblico recorrente em todo o continuacionismo reformado: antes de grandes juízos e renovações, Deus revela seu segredo aos seus servos.</aside>
+        <p>Vendo o onipotente Deus multiplicar-se os pecados da Itália, sobretudo nos chefes eclesiásticos assim como nos seculares, não podendo mais suportar, determinou purgar a sua Igreja por meio de um grande flagelo. <mark class="spirit-highlight">E porque, como está escrito no profeta Amós: <em>“Não fará o Senhor Deus palavra alguma sem revelar o seu segredo aos seus servos os profetas”</em> (Am 3:7)</mark>, quis, para a salvação dos seus eleitos a fim de que antes do flagelo se preparassem para sofrer, que na Itália este flagelo fosse preanunciado. E estando Florença no meio da Itália como o coração no meio do corpo, dignou-se escolher aquela cidade para que nela tais coisas fossem preanunciadas, a fim de que por meio dela se espalhassem pelos outros lugares, como por experiência vemos ter sido feito ao presente.</p>
+
+        <p>Tendo pois elegido, entre outros seus servos, a mim, indigno e inútil, para aquele ofício, fez-me vir a Florença por comissão dos meus superiores no ano de 1489, no qual ano comecei a expor publicamente ao povo o Apocalipse em nosso convento de São Marcos, no primeiro dia de agosto, que caiu num domingo. E, pregando todo aquele ano em Florença, três coisas continuamente propus ao povo: a primeira, que a Igreja havia de renovar-se nestes tempos; a segunda, que antes daquela renovação Deus daria um grande flagelo a toda a Itália; a terceira, que estas coisas aconteceriam em breve. E estas três conclusões esforcei-me sempre por prová-las com razões prováveis, figuras das Escrituras e outras semelhanças ou parábolas fundadas sobre o que se vê atualmente na Igreja — não lhes declarando que eu tinha essas coisas por outra via senão por aquelas razões, porque não me pareciam ainda dispostos a crê-las. Depois, prosseguindo adiante os anos seguintes e vendo melhor disposição nos homens para crer, trouxe à luz algumas vezes alguma visão, não dizendo porém que fosse visão, mas propondo-a em modo de parábola.</p>
+
+        <p>Depois, vendo a grande contradição e escárnio que eu sofria quase de toda geração de homens, muitas vezes, como pusilânime, propunha-me pregar outras coisas que não aquelas — e não o podia fazer! Porque toda outra coisa que eu lia ou estudava tornava-se-me enfadonha; e quando queria pregá-la, tanto me desagradava que até de mim mesmo sentia enfado. E recordo-me de que na primeira Quaresma em que preguei em Florença em Santa Reparata, em 1490, tendo já composto a pregação do segundo domingo — a qual também era de tal matéria —, deliberei deixá-la e não pregar mais de tais coisas. Testemunha-me é Deus de que todo o dia de sábado e toda a noite vigiei até a manhã de domingo, e jamais pude voltar-me para outra coisa: fechou-se-me todo caminho e tirou-se-me toda outra doutrina exceto aquela. E ouvi pela manhã (estando muito cansado pela longa vigília) dizerem-me: <em>“Tolo, não vês tu que a vontade de Deus é que pregues deste modo?”</em> E assim naquela manhã fiz uma assombrosa pregação. E sabem os que continuamente me ouviram quanto as Escrituras que tomei para expor vieram sempre a propósito destes tempos. E entre outras coisas uma foi mais maravilhosa aos homens de grande engenho e doutrina: tendo eu começado a pregar sobre o Gênesis em 1491 e continuado até 1494 por todos os Adventos e Quaresmas (exceto uma que preguei em Bolonha), e sempre recomeçando naquele ponto do texto do Gênesis onde havia deixado no Advento ou Quaresma precedente, não pude jamais chegar ao Dilúvio senão quando começaram estas tribulações; de modo que, tomando o Advento e toda a Quaresma de 1494, consumi-os no mistério da construção da Arca de Noé e deixei exatamente a pregação naquele lugar onde diz a Escritura: <em>“Farás nela compartimentos e três andares”</em>. E depois, recomeçando a pregar em setembro no dia de São Mateus Apóstolo e propondo o texto onde havia deixado — isto é, <em>“Eis que trarei as águas do dilúvio sobre a terra”</em>, etc. —, sabendo-se já publicamente que o Rei da França com as suas tropas havia entrado na Itália, logo àquelas palavras do Gênesis muitos, atônitos, confessaram ter sido aquela leitura do Gênesis assim conduzida passo a passo por oculto instinto de Deus. Entre os quais um foi o Conde Giovanni della Mirandola, homem de doutrina e engenho singulares em nossa época, o qual depois me disse que àquelas palavras sentiu comover-se todo e eriçarem-se-lhe os cabelos.</p>
+
+        <p>Voltando pois ao nosso propósito, digo que estas coisas futuras, pela indisposição do povo, eu as preanunciava naqueles primeiros anos com as provas das Escrituras, com razões e diversas semelhanças. Depois comecei a alargar-me e mostrar que eu possuía estas coisas futuras por outra luz que pela só inteligência das Escrituras. E depois ainda comecei mais a alargar-me e a vir às palavras formais a mim inspiradas do céu; e entre outras frequentemente repetia estas: <em>“Isto diz o Senhor Deus: A espada do Senhor sobre a terra, depressa e velozmente”</em> (<em>Gladius Domini super terram cito et velociter</em>). E outra vez: <em>“Isto diz o Senhor Deus: Alegrai-vos e exultai, justos; todavia preparai as vossas almas para a tentação, leitura, meditação e oração, e sereis livres da morte segunda. E vós, ó servos ímpios que estais nas imundícies, sujai-vos ainda mais... mas sabei que os vossos corpos e as vossas almas estão em minhas mãos; depois de breve tempo os vossos corpos serão quebrantados por flagelos e as vossas almas entregarei ao fogo perpétuo.”</em> As quais palavras não são tiradas das Sagradas Escrituras (como criam alguns), mas são puramente vindas de novo do céu.</p>
+
+        <h3>A Visão da Espada e das Duas Cruzes (1492–1493) e a Embaixada a Carlos VIII</h3>
+
+        <p>Vi pois no ano de 1492, na noite precedente à última pregação que fiz naquele Advento em Santa Reparata, uma mão no céu com uma espada, sobre a qual estava escrito: <em>Gladius Domini super terram cito et velociter</em>; e sobre a mão estava escrito: <em>Vera et iusta sunt iudicia Domini</em>. E parecia que o braço daquela mão procedesse de três faces em uma luz, das quais a primeira disse: <em>“A iniquidade do meu santuário clama a mim da terra”</em>; a segunda respondeu: <em>“Visitarei pois com vara as suas iniquidades e com açoites os seus pecados”</em>; a terceira disse: <em>“A minha misericórdia não apartarei dele, nem prejudicarei a minha verdade, e terei compaixão do pobre e do necessitado.”</em> De novo replicou a primeira: <em>“Esqueceu-se o meu povo dos meus mandamentos por dias inumeráveis”</em>; a segunda respondeu: <em>“Quebrantarei pois e despedaçarei, e não terei misericórdia”</em>; a terceira disse: <em>“Lembrar-me-ei dos que andam nos meus preceitos.”</em> E depois veio uma voz grande de todas as três faces sobre todo o mundo, e disse: <em>“Ouvi todos os habitantes da terra: Isto diz o Senhor: Eu, o Senhor, falo no meu santo zelo. Eis que vêm dias e desembainharei a minha espada sobre vós. Convertei-vos pois a mim antes que se cumpra o meu furor; pois então, sobrevindo a angústia, buscareis paz e não virá.”</em></p>
+
+        <p>Ditas estas palavras, pareceu-me ver todo o mundo, e eis que os anjos desciam do céu à terra vestidos de branco, com multidão de estolas alvas ao ombro e cruzes vermelhas na mão, e iam pelo mundo oferecendo a cada homem uma veste branca e uma cruz. Alguns homens as aceitavam e vestiam-se delas; outros não queriam aceitá-las, embora não impedissem os outros que as aceitavam; outros nem as queriam aceitar nem permitiam que os outros as aceitassem — e estes eram os tíbios e sábios deste mundo, os quais faziam escárnio disso e esforçavam-se por persuadir o contrário. Depois disto, a mão voltou a espada para a terra, e de súbito pareceu nublar-se todo o ar e choverem espadas e saraiva com grandes trovões, raios e fogos; e fez-se na terra guerra, pestilência, carestia e grande tribulação. E via os anjos andarem por entre os povos e darem de beber um vinho claro àqueles que tinham a veste branca e a cruz na mão, e bebiam e diziam: <em>“Quão doces são ao nosso paladar as tuas palavras, Senhor”</em> (Sl 119:103). E a borra que estava no fundo do cálice davam de beber aos outros, e não queriam beber; e parecia que queriam converter-se à penitência e não podiam... Feito isto, ouvi uma grandíssima voz daquelas três faces que dizia: <em>“Ouvi pois a palavra do Senhor: Por isso esperei por vós, para ter misericórdia de vós; vinde pois a mim, porque sou benigno e misericordioso, usando de misericórdia para com todos os que me invocam; o que se não quiserdes, apartarei os meus olhos de vós para sempre.”</em> E voltando-se depois aos justos, disse: <em>“Vós, porém, justos, alegrai-vos e exultai, porque quando passar a minha breve ira, quebrarei os chifres dos pecadores e serão exaltados os chifres do justo.”</em> E logo desapareceu tudo; e foi-me dito: <em>“Filho, se os pecadores tivessem olhos, veriam certamente quão grave e dura é esta peste e espada aguda.”</em> E por esta peste e cutelo agudo entendia o governo dos maus prelados e pregadores de filosofia, os quais não entram no reino dos céus nem deixam entrar os outros.</p>
+
+        <p>Depois disse ainda, iluminado por Deus, que passaria os montes um semelhante a Ciro, do qual escreve Isaías (Is 45:1–4)... E aproximando-se depois o Rei da França e a revolução do estado florentino — ainda que eu tivesse visto sobre a cidade de Florença a espada e muito sangue derramado —, considerando todavia que Deus a elegera para ouvir preanunciar todas estas coisas, veio-me grande esperança de que aquela profecia fosse condicionada e que, se fizessem penitência, Deus lhes perdoaria ao menos em parte. E no primeiro dia de novembro, isto é, o dia de Todos os Santos com os dois dias seguintes, tanto clamei no púlpito que quase adoeci; e fiz impor jejuns por toda a terra a pão e água e fazer muitas orações, exclamando frequentemente em alta voz aquelas palavras que vêm da mesma fonte que as acima ditas: <em>“Ó Itália, por causa dos teus pecados te sobrevirão adversidades! Ó Florença, por causa dos teus pecados te sobrevirão adversidades! Ó Clero, por tua causa levantou-se esta tempestade!”</em></p>
+
+        <p>Depois, vindo o Cristianíssimo Rei da França [Carlos VIII], fui rogado pelos Senhores Florentinos que fosse por eles como embaixador à Sua Majestade juntamente com outros cidadãos... e, apresentando-nos a ele em Pisa, falei à Sua Majestade conforme fui iluminado por Deus, nesta forma: <em>“O onipotente Deus, em cuja mão está todo poder e todo reino (Cristianíssimo Rei e grande ministro da divina justiça), distribui e comunica a sua infinita bondade às suas criaturas por dois caminhos: isto é, pelo caminho da misericórdia e pelo caminho da justiça... Tendo pois a imensa bondade de Deus suportado pacientissimamente os graves pecados da Itália... deliberou o grande e onipotente Deus proceder doravante contra ela pelo caminho da justiça. E, visto que a misericórdia e a justiça sempre estão unidas em todas as obras divinas, foi tanta a sua bondade que, para fazer ao seu povo justiça com misericórdia, manifestou a um seu servo inútil, entre outros, este segredo: isto é, que tencionava reformar a sua Igreja mediante um grande flagelo... Portanto vieste finalmente, ó Rei: vieste ministro de Deus, vieste ministro da justiça... Todavia, ó Rei Cristianíssimo, escuta atentamente as minhas palavras e grava-as no coração. O servo inútil ao qual foi revelado este segredo, da parte de Deus — isto é, da Santíssima Trindade, Pai, Filho e Espírito Santo, e de nosso Salvador Jesus Cristo... — por ele enviado te exorta e admoesta a que, à semelhança sua, faças em todo lugar misericórdia, sobretudo na sua cidade de Florença...”</em></p>
+
+        <p>E, na Quaresma de 1493, pregando em São Lourenço em Florença, vi na noite da Sexta-feira Santa duas cruzes: primeiro uma negra no meio de Roma, cuja cabeça tocava o céu e estendia os braços por toda a terra, sobre a qual estavam escritas estas palavras: <em>Crux irae Dei</em> [Cruz da ira de Deus]; depois de tê-la visto, logo vi turbar-se o tempo e chover saraiva, fogos e espadas e matar grande multidão de gente, de sorte que poucos ficaram na terra. E depois daquilo veio um tempo mui sereno e claro, e vi outra cruz de ouro da grandeza da primeira sobre Jerusalém, a qual era tão resplandecente que ilustrava todo o mundo e fazia-o todo florescer e alegrar-se. E sobre ela estava escrito: <em>Crux misericordiae Dei</em> [Cruz da misericórdia de Deus]. E via todas as gerações dos homens e das mulheres, de todas as partes do mundo, virem adorá-la e abraçá-la. E a esse mesmo propósito muitas outras visões tive, muito mais claras do que esta... E, em meio a tanta contradição, pareceu a todo homem coisa muito estranha fazer-se a reforma da cidade [sem derramamento de sangue em novembro de 1494]; mas o que na opinião de todos os homens era julgado impossível, os efeitos mostraram ser a vontade de Deus.</p>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- PARTE II -->
+      <section id="parte-2">
+        <h2>Parte II — O Diálogo Completo com o Tentador sobre a Verdade da Profecia</h2>
+
+        <p>Na noite da oitava da Anunciação, preparando-me eu para ir buscar a resposta da promessa feita a Florença, considerei que me cumpria ter decente companhia e vestes congruentes. Apresentaram-se diante de mim a Filosofia e a Retórica, oferecendo-se para acompanhar-me; mas excluí a Filosofia, a Retórica e todas as sabedorias humanas como insuficientes para aquela embaixada, e escolhi a <strong>Simplicidade da Fé</strong> e da sabedoria e eloquência das Sagradas Escrituras. Acompanhado pois da Simplicidade, conduzi ainda a Fé, a Oração e a Paciência, e pusemo-nos a caminho para a porta do Paraíso, levando a senhora Simplicidade na mão um belíssimo e precioso dom coberto para apresentar à Majestade do nosso Senhor.</p>
+
+        <p>Estando pois nós a caminho, eis que vem o Tentador da natureza humana em forma de um eremita velho barbado e se aproxima de mim; e, depois que me saudou, disse:</p>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Meu filho, eu sou aquele eremita junto ao qual no passado fizeste penitência por longo tempo; e ao presente foi-me revelado pelo Espírito Santo o fruto das tuas pregações e a tua reta intenção para com Deus e a salvação das almas. Todavia, também me foi manifestado que por simplicidade tu erras; porque, querendo reconduzir o povo dos vícios às virtudes, lhes predisseste muitas tribulações e prometeste muitos bens simuladamente; e isto não se deve fazer, porque Deus é verdade e quer que os seus pregadores sejam todos cheios de verdade.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Padre, admiro-me do que vós ao presente me dizeis, porque o Espírito Santo não revela senão a verdade; e o que vós dizeis é falso, porque sei que jamais usei tal simulação, nem sou tão ignorante que não saiba que a Deus agrada sumamente a simplicidade — sendo ele sumamente simples de natureza — e que lhe desagrada toda duplicidade, porque a duplicidade, em palavra ou em ato, é mentira. Donde está escrito: <em>“Destruirás todos os que falam a mentira”</em> (Sl 5:6), e <em>“não se devem fazer males para que venham bens”</em> (Rm 3:8). Sobretudo dizendo comumente os Doutores que a mentira dita pelo pregador no púlpito com propósito é pecado mortal. E por isso não pode coexistir que mediante tais mentiras eu tenha produzido fruto nas pregações. O fruto, pois, demonstra que em mim não houve simulação; e assim procedo e protestei diante de todo o povo, e jurei contra a minha alma que, se jamais usei simulação em meu pregar, Deus me prive do paraíso. De sorte que, padre, essa vossa inspiração não pode ter vindo do Espírito Santo.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Se pois tu não simulas, preanunciando coisas inusitadas e inauditas, parece a alguns que isso proceda de espírito de melancolia, que te faz pensar e falar desse modo; ou então que proceda dos teus sonhos ou forte imaginação.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Padre, não sinto no meu coração tal espírito, mas antes suma alegria; e sinto em mim uma luz e uma representação de imagens que sei não serem naturais. Pois, tendo estudado por muito tempo Filosofia, entendo até onde se estende a luz natural da razão e a força da fantasia, e sei que não se estende até o que eu entendo — e sobretudo quanto às coisas futuras contingentes —, pela grande ordem que sempre guardei em nosso falar e pelo conhecimento das Escrituras que sempre expus a propósito dos tempos presentes, não as deturpando nem as forçando, antes sem dissonância alguma, como sabem os que me ouviram. Coisas estas que todo mediano engenho sabe que não podem proceder de espírito melancólico, nem de sonhos ou forte imaginação.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Então isso deve ser porque nasceste sob alguma constelação que te inclina a isso, e a influência de algum planeta ou de alguma estrela fixa te faz pensar, falar e adivinhar muitas coisas futuras.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Padre, é coisa de néscios crer que a influência do céu faça conhecer as coisas futuras contingentes, dizendo o Filósofo [Aristóteles]: <em>“Acerca dos futuros contingentes não há verdade determinada”</em>, e que de tais coisas não há ciência nem arte. Donde não se acha nenhum douto filósofo que tenha seguido essa astrologia divinatória — nem grego, nem latino, nem antigo, nem moderno —, embora alguns atribuam a Alberto Magno certos livros compostos por outros. E se atentamente considerardes essa arte (se arte se pode chamar), entendereis que não tem fundamento algum e não prova coisa que diga... Mas ao presente vos pode bastar isto, sendo nós cristãos: que ela é condenada pelas Sagradas Escrituras em muitos lugares, e entre outros em Isaías, capítulo XLVII, diz o Espírito Santo contra Babilônia: <em>“Esta tua sabedoria e a tua ciência te enganaram... Levantem-se e salvem-te os áugures do céu, que contemplavam os astros e calculavam os meses para por eles te anunciarem o que havia de vir. Eis que se tornaram como restolho; o fogo os queimou”</em> (Is 47:10, 13–14). E em Jeremias, capítulo X: <em>“Não aprendais o caminho das nações, nem temais os sinais do céu”</em> (Jr 10:2)... Demais, o céu não pode operar imediatamente no intelecto, porque <em>o corpóreo não age no incorpóreo</em>; e por isso não pode uma estrela fixa dar-me a luz que sinto em mim além da luz natural. Demais, o céu e a natureza não fazem as obras da arte; sendo pois que as vozes significativas e a ordem das palavras e das sentenças pertencem à arte e à razão — tendo-as eu ouvido muitas vezes dentro e fora, tanto em vulgar quanto em latim —, não podem proceder nem do céu nem da natureza.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Poderia pois ser isto por virtude diabólica, porque o Demônio é poderoso para fazer obras de arte e algumas coisas acima da natureza corpórea; e por isso tu deves estar sendo enganado pelo Diabo.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Padre, eu li as Escrituras do princípio até o fim, e as vidas dos santos padres e as suas doutrinas, pelas quais entendi suficientemente todas as condições das aparições diabólicas e também das divinas; e não somente por doutrina, mas também por experiência conheço quanta diferença há entre uma e outra aparição. E provei já há longo tempo que estas nossas visões não podem ser de modo algum do Demônio — sobretudo porque as coisas que entendo e que preanuncio são para mim tão certas como aos filósofos são certos os primeiros princípios das ciências, antes muito mais certas que eles. E esta luz de nenhum modo pode proceder do Demônio. Demais, o Demônio não pode conhecer as coisas futuras contingentes; e o que eu disse e conheci das coisas futuras já há muitos anos, vi e vejo continuamente acontecer ponto por ponto como conheci, de modo que não falha um só jota, nem jamais me achei enganado em coisa alguma, por mínima que fosse. Demais, o Demônio é inimigo das virtudes; e por isso não devemos crer que ele, vendo sair tanto fruto destas pregações, não se tivesse retirado ou não me tivesse enganado expressamente, a fim de que os homens não cressem em mim e assim perdessem a fé que têm em mim e nos outros pregadores. Demais, na cidade de Florença, onde preguei por tanto tempo, todos ou quase todos os homens e mulheres que vivem bem seguem esta doutrina, e os maus — que expressamente se sabe não viverem como cristãos — perseguem-na e engenharam-se de muitos modos para perverter os homens bons, infamar-nos e até tirar-nos a vida; e todavia esta doutrina sempre cresceu e sempre produziu mais fruto... De sorte que, padre, esta não é doutrina nem obra diabólica, mas de Cristo, o qual em meio a tantas adversidades quis sempre aumentar a sua doutrina e as suas obras.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Meu filho, poderás dizer como quiseres, mas eu não creio que Cristo tenha jamais falado a homem do mundo depois que subiu ao céu.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Ó padre, este é um grande erro contrário às Sagradas Escrituras! Porque em muitos lugares se encontra como depois da sua ascensão ele apareceu a muitos — e entre outros ao apóstolo Paulo, como ele diz na Primeira Epístola aos Coríntios. Logo, seriam falsas as histórias dos santos, e São Francisco teria enganado o mundo, o qual disse que havia recebido a regra de Cristo, e muitos outros santos que disseram ter falado com Cristo. Demais, se Cristo foi crucificado pelos pecadores, que maravilha é que ele, ou os seus anjos e santos, falem aos pecadores para utilidade da sua Igreja? Demais, se Cristo no sacramento do altar se deixa tratar cada dia por inumeráveis maus sacerdotes, que coisa indigna há para ele em falar aos pecadores? Mas os homens nestes tempos estão em tantas trevas que lhes parece impossível aquilo que é muito fácil aos olhos de Deus; e maravilham-se não das coisas maiores, mas das coisas mais raras: maior coisa é justificar um pecador e habitar nele pela graça do que falar-lhe; todavia ninguém se admira da justificação, mas admira-se da locução — crê-se na justificação, e não se pode crer na alocução!</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Bem é verdade que nos tempos passados Cristo falou a muitos, mas neste tempo não é necessário à salvação, porque temos grande abundância de Escrituras e de Doutores.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <aside class="margin-note"><span class="margin-tag">Luz Especial de Direção</span>Além da Escritura suficiente para a salvação, Savonarola defende uma iluminação especial do Espírito diante das circunstâncias concretas e crises da Igreja.</aside>
+          <p><span class="speaker">Savonarola:</span> Padre, as Sagradas Escrituras e os Doutores por si são suficientíssimos para ensinar aos homens o caminho da salvação por instrução exterior; todavia, se o homem não tivesse a luz interior da graça, pouca utilidade conseguiria da doutrina católica — e por isso é necessário ser iluminado por Deus por dentro pela graça, e esta luz é comum a todos aqueles que querem viver como cristãos. <mark class="spirit-highlight">Mas, além disto, muitas vezes é necessária uma <strong>luz especial</strong>, e particularmente para quem há de iluminar a outros, sobretudo acerca de certas coisas particulares e circunstâncias infinitas pela diversidade dos tempos, condições dos homens e variações de estados</mark>; pelas quais o homem se encontra duvidoso muitíssimas vezes do que há de fazer no presente e no futuro, e se não tiver especial iluminação não pode certificar-se do seu melhor nem pelas Escrituras nem pelos Doutores, porque tais particularidades não estão escritas nem é possível aos homens escrevê-las, pois apenas todo o mundo comportaria os livros... E porque na mutação da Igreja universal — a qual jamais se faz sem grande tribulação espiritual e corporal — é necessário preparar os eleitos de Deus e fortalecê-los no bem viver para que não sejam colhidos de improviso, se considerarmos bem o Antigo e o Novo Testamento, o onipotente Deus antes de tal mutação sempre manda avisar, consolar e iluminar sobre o que hão de fazer pela boca dos seus servos. Donde diz o profeta Amós no terceiro capítulo: <em>“Haverá mal na cidade que o Senhor não tenha feito? Porque não fará o Senhor Deus palavra alguma sem que tenha revelado o seu segredo aos seus servos os profetas”</em> (Am 3:6–7). E por isso, tendo chegado a Igreja ao presente às fezes e querendo Deus renová-la por muitas tribulações, foi necessário nestes tempos iluminar algum dos seus servos quanto a isto para os seus eleitos, a fim de que possam preparar-se e não sejam colhidos de improviso.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Como podes tu saber este tempo da renovação da Igreja, visto que está escrito: <em>“Não vos pertence saber os tempos ou os momentos que o Pai pôs em seu próprio poder”</em> (At 1:7)?</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Padre, notai bem as palavras: ele não diz não ser ofício nosso conhecer todos os tempos e momentos, mas apenas aqueles que o Pai pôs em seu próprio poder, como o Dia do Juízo, no qual Cristo restaurará o reino de Israel — do qual reino falavam os discípulos, embora não entendessem qual havia de ser essa restauração. Certo é que a Noé foi determinado o tempo do dilúvio; a Jeremias os setenta anos do cativeiro do povo de Israel; a Daniel as setenta semanas da vinda de Cristo; e a muitos outros profetas foram determinados tempos e determinadamente os preanunciaram.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Por que razão Deus elegeu a ti antes que a outro, havendo na Igreja muitos melhores do que tu?</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <aside class="margin-note"><span class="margin-tag">Soberania de 1 Co 12:11</span>A distribuição do dom profético não depende do mérito humano nem de santidade pessoal, mas exclusivamente da vontade soberana do Espírito Santo.</aside>
+          <p><span class="speaker">Savonarola:</span> Padre, eu gostaria de saber de vós por que Deus elegeu São Pedro, que três vezes negou a Cristo, e São Paulo, que o perseguiu, para serem príncipes dos Apóstolos antes que muitos outros naquele tempo melhores do que eles! E por que elegeu para escrever o seu Evangelho São Lucas e São Marcos antes que alguns outros, ou mais santos do que eles, ou igualmente santos! E por que elegeu Balaão, idólatra e mau homem, para profetizar algumas coisas acerca de Cristo e da Igreja e fazer que os seus anjos lhe falassem abertamente antes que a muitos outros melhores do que ele ou menos maus! <mark class="spirit-highlight">Não se pode assinalar disso razão nenhuma senão somente a vontade divina, como diz o Apóstolo falando das graças do Espírito Santo aos Coríntios: <em>“Todas estas coisas opera um só e o mesmo Espírito, repartindo particularmente a cada um como quer”</em> (1 Co 12:11).</mark> E escrevendo aos Romanos acerca da predestinação diz: <em>“Tem misericórdia de quem quer, e a quem quer endurece... Ó homem, quem és tu que respondes a Deus? Porventura dirá a coisa formada ao que a formou: Por que me fizeste assim? Ou não tem o oleiro poder sobre o barro para da mesma massa fazer um vaso para honra e outro para desonra?”</em> (Rm 9:18–21).</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Então tu és mais santo do que os outros?</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Esta graça da profecia não faz o homem santo; antes, muitas vezes é dada a pecadores, como se lê de Balaão no livro dos Números, o qual profetizou e todavia foi mau homem. E o nosso Senhor diz: <em>“Muitos me dirão naquele dia: Porventura não profetizamos em teu nome, e em teu nome não expulsamos demônios, e em teu nome não fizemos muitas maravilhas? Então lhes responderei dizendo: Em verdade vos digo que nunca vos conheci”</em> (Mt 7:22–23). <mark class="spirit-highlight">Estas graças gratuitamente dadas (<em>gratiae gratis datae</em>) são dadas antes para utilidade dos outros do que para utilidade própria. Maior coisa é ter um mínimo grau de caridade do que ter todas as graças gratuitamente dadas que se possam ter</mark>, como diz o Apóstolo: <em>“Ainda que eu falasse as línguas dos homens e dos anjos, e não tivesse caridade, seria como o metal que soa ou como o sino que tine”</em> (1 Co 13:1).</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Ouvi dizer que segues visões de certas mulherinhas, as quais te dizem estas coisas e tu as pregas.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Isso não é verdadeiro nem verossímil; porque raríssimas vezes falo com mulheres, como se sabe publicamente pela cidade, e naquelas raras vezes ainda as despacho com brevidade... Demais, sei que o testemunho delas raramente é posto nas Escrituras, embora tenham existido muitas profetisas; e por isso entendo que Deus o tenha feito para que não nos firmemos muito no testemunho delas, <mark class="spirit-highlight"><strong>embora tampouco devamos desprezá-lo, como está escrito: <em>“Não desprezeis as profecias”</em></strong></mark> (1 Ts 5:20)... Sabendo disso, não creiais que eu confiasse nas profecias delas para pregá-las diante de tanto povo; pois, quando não se cumprissem, seria grande escândalo para a fé, desonra de Deus e ignomínia minha.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Alguns dizem que tens amizade com príncipes e, por saberes os seus segredos, vais pregando aquilo que eles já dispuseram fazer. Outros dizem que muitos cidadãos te revelam os segredos do governo de Florença e outros que, por grande astúcia, falas com tal cautela que ainda quando não se cumpram podes salvar-te.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Eu sei quanta é a volubilidade do ânimo humano, e sobretudo dos corações dos príncipes, que muitas vezes mudam segundo a variação dos tempos... Para preanunciar estas coisas em verdade não pode bastar nenhum intelecto humano nem angélico, porque seria necessário saber todas as circunstâncias que podem ocorrer e todos os impedimentos que podem sobrevir — coisas que não pode saber outro senão Deus, <em>que chama as coisas que não são como se fossem</em>, ao qual toda coisa está presente antes que seja. E, quanto à alegada astúcia, quando comecei a predizer a guerra há quase cinco anos diziam que eu era homem simples e que a simplicidade me enganava; agora que veem grande parte das coisas preanunciadas já presentes e sinais manifestos da certeza das outras que hão de vir, viraram o manto para cobrir a sua vergonha e dizem que sou astuto! Todavia sabem bem que eu disse que viria quem passaria montes e planos e tomaria fortalezas e cidades sem dificuldade... E, segundo o juízo de todo homem, se as precedentes não viessem eu não me poderia salvar como dizem; e se as seguintes tampouco vierem, não poderei fugir da confusão.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Ouvi dizer que tens as revelações de Santa Brígida e do Abade Joaquim [de Fiore] e de muitos outros, com as quais vais preanunciando estas coisas futuras.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Prometo-vos, padre, que de tais leituras não me deleito, nem li jamais as revelações de Santa Brígida, e pouco do Abade Joaquim — quase nada, sobretudo de profecias e coisas futuras. Das outras profecias jamais me deleitei nem as escrevi ou guardei, como sabem os meus familiares, os quais são testemunhas de que tanto me deleita a Sagrada Escritura do Novo e do Antigo Testamento que já há muitos anos quase nunca leio outro livro, e todas as outras leituras quase me causaram enfado — não porque despreze as outras doutrinas nem porque não me agradem os santos doutores, mas porque em comparação com ela toda coisa doce me parece amarga... A vossa objeção não quer dizer senão: “Tu não és profeta, mas pregas as profecias dos outros.” E por isso respondo que, se é verdadeiro o que digo, basta-me contanto que os homens façam o bem, e não me preocupo de ser tido por profeta; porque este nome é muito grave e perigoso e inquieta o homem e suscita contra ele muitas perseguições, embora sejam suportadas de bom grado pelo amor de Cristo. Nem por isso quero dizer que eu tenha jamais seguido profecias de outros, exceto a da Escritura Canônica.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Meu filho, estas coisas deveriam manter-se secretas, porque esse é o ensinamento de todos os santos padres.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Se isso fosse verdadeiro, seguir-se-ia que Moisés, Isaías, Jeremias e os outros profetas do Antigo e do Novo Testamento teriam feito mal em pregar aos povos as suas revelações e escrevê-las nos livros; e semelhantemente muitos santos padres do ermo — assim São Bento, São Vicente da Ordem dos Pregadores, Santa Catarina de Sena, Santa Brígida e outros inumeráveis — teriam errado em manifestar as revelações que tinham de Deus! Verdade é pois que se devem manter secretas se por Deus não for ordenado o contrário. E por isso sabe bem todo o povo que destas coisas não falo senão em público, e tanto digo quanto me é concedido ou ordenado; e em particular jamais ou raras vezes falo, senão porventura a algum familiar meu, pondo-o sob sua fidelidade em grande segredo. E crede que tenho muitas coisas particulares no segredo do meu peito que jamais manifestei, nem estou para manifestá-las se de outro modo não for inspirado por Deus.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Quem preanuncia coisas futuras deve provar com milagres, se quer que lhe sejam cridas; de outro modo os hereges poderiam fazer o mesmo — donde alguns alegam contra ti o capítulo <em>Cum ex iniuncto</em> (<em>Extra, De haereticis</em>)...</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Tais acusadores são ou ignorantes ou malignos; porque ou não entendem e não estudaram bem nem as Escrituras nem os Cânones, ou com malignidade os querem perverter, visto que em lugar nenhum se acha escrito o que dizem — antes, de poucos profetas se lê que com as profecias tenham feito milagres! Donde Jeremias, quando Ananias se lhe opôs (Jr 28:7–9), não provou a sua profecia por milagres, mas disse: <em>“Ouve esta palavra que eu falo aos teus ouvidos e aos ouvidos de todo o povo: os profetas que foram antes de mim e antes de ti desde o princípio profetizaram sobre muitas terras e sobre grandes reinos acerca de guerra, de aflição e de fome; o profeta que profetizou paz, quando vier a sua palavra, então será conhecido como o profeta a quem o Senhor enviou em verdade.”</em> O profeta Jonas não fez milagre algum aos de Nínive pregando a sua destruição. E, brevemente, dos profetas que profetizaram nos tempos dos reis do povo de Israel, de muito poucos se lê que tenham provado com milagres as suas profecias. Mas que digo dos outros profetas? Quando o profeta dos profetas, São João Batista, não fez milagre algum! Por isso está escrito em João X: <em>“Muitos vieram a Jesus e diziam: João na verdade não fez sinal algum; mas tudo quanto João disse era verdadeiro. E muitos creram nele”</em> (Jo 10:41–42). E o texto da decreta alegada acima não é a propósito, porque fala contra aqueles que quisessem pregar sem serem enviados pelos prelados da Igreja, dizendo serem enviados por Deus invisivelmente... E eu não tenho de provar por milagres nem por Escrituras a minha missão, porque se sabe publicamente que fui enviado pelos meus superiores... Nem me podem justamente chamar herege, pois herege é aquele que escolheu seguir obstinadamente uma seita contrária à Sagrada Escritura ou à doutrina da Santa Igreja Romana; e eu por mim não sei que jamais tenha dito nem escrito coisa contrária à doutrina de Cristo e da Igreja, e tudo quanto disse e escrevi no passado e direi e escreverei nos tempos futuros submeto à correção da Santa Igreja Romana.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Com efeito, não quero crer assim depressa, porque está escrito: <em>“Quem depressa crê é leve de coração”</em> (Eclo 19:4).</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Também está escrito: <em>“A caridade tudo crê”</em> (1 Co 13:7). Conquanto pois o Espírito Santo não seja contrário a si mesmo, ele que proferiu estas duas sentenças, deve-se notar que há certas coisas que com dificuldade se devem crer — como as detrações, mexericos, infâmias e maledicências contra o próximo. Outras há que deveriam facilmente ser cridas, como aquelas que, cridas, induzem o homem ao bem viver... Conquanto pois as coisas que preanunciamos não sejam contra a fé, nem contra os bons costumes, nem contra a razão natural, e sejam verossímeis e além disso induzam os homens ao bem viver — como apareceu por experiência —, segue-se que não é leviandade crê-las facilmente. E por isso os antigos padres — como São Jerônimo, Ambrósio, Agostinho, São Gregório e muitos outros, que foram santíssimos, doutíssimos em toda ciência e prudentíssimos nas coisas humanas — facilmente criam semelhantes coisas até de homens simples, contanto que fossem homens ou mulheres de boa vida e fama; e não somente lhes deram crédito, mas ainda as escreveram para utilidade dos outros e as tornaram eternas, como aparece nas <em>Vidas dos Padres</em> escritas por São Jerônimo, nos <em>Diálogos</em> de São Gregório e em vários opúsculos de Santo Agostinho. Certamente não somos nem mais santos nem mais sábios do que os nossos antigos padres passados, que escreveram destas coisas inumeráveis para nossa utilidade.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Se tivermos de crer em todas as visões que nos são ditas, certamente nos acharemos muitas vezes enganados; por isso está escrito: <em>“Provai os espíritos se são de Deus”</em> (1 Jo 4:1).</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Nesta matéria está oculto um segredo de que nem todo homem é capaz; contudo, por semelhança das coisas naturais, esforçar-me-ei por fazê-lo compreensível a cada um. Assim como nas coisas naturais todas as que têm uma mesma forma têm também uma mesma inclinação e operação consequente àquela forma — donde todas as coisas pesadas são inclinadas a ir para baixo e as leves a subir ao alto —, assim também se deve julgar nas coisas sobrenaturais. Sendo pois a luz da fé uma forma sobrenatural da mesma espécie em todos os que têm fé, está naturalmente esta luz inclinada à verdade como ao seu próprio objeto: quem tem esta luz não pode firmar-se em falsidade alguma contrária à fé sem corrupção ou perda da dita luz. E é de notar que, além da luz comum da fé, aqueles que vivem bem e andam retos diante de Deus têm uma <strong>luz especial</strong> pela conjunção da caridade com a fé e pela retidão e simplicidade de mente — conforme está escrito: <em>“Nasceu nas trevas uma luz para os retos de coração”</em> (Sl 112:4) —, pela qual são inclinados sem erro a conhecer as revelações e operações divinas. E assim como Deus dirige a natureza para que não erre, assim também dirige os seus justos, fiéis e simples a conhecer as suas operações e revelações sem erro.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Vejo todavia que muitos homens sábios de grande engenho natural e de grande prudência em todas as coisas humanas fazem escárnio destas visões, cuja autoridade muito me impressiona.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Não vos disse eu que aqui não é necessário outro senão viver bem e andar reto diante de Deus? Porque a sabedoria humana não é suficiente para estas coisas; antes, pela sua soberba, Deus a deixa em trevas como indigna de tão preciosa luz, conforme está escrito: <em>“Escondeste estas coisas aos sábios e entendidos, e as revelaste aos pequeninos”</em> (Mt 11:25). Donde diz o Apóstolo: <em>“Onde está o sábio? Onde o escriba? Onde o inquiridor deste século? Não tornou Deus louca a sabedoria deste mundo?”</em> (1 Co 1:20)... Respondam estes sábios se o que preanunciei é possível ou impossível à potência e sabedoria divinas; e certo é que, se são fiéis, não poderão dizer senão que não só não é impossível nem difícil a Deus, mas muito fácil... Eu no tempo em que havia paz universal por toda parte preanunciei que em breve viria grandíssima guerra; e agora que se vê comovido o mundo, preanuncio que depois disto virá suma tranquilidade e paz por todo o universo; e aos florentinos preanunciava o mal no tempo em que pareciam em suma felicidade, e agora, quando estão em grande tribulação, preanuncio que terão em breve grande felicidade... Finalmente não vejo onde se funde o escárnio destes sábios senão na sua soberba, a qual os confundirá; embora não seja de admirar que não creiam, tendo sido dito por Cristo: <em>“Para juízo vim eu a este mundo, a fim de que os que não veem vejam, e os que veem se tornem cegos”</em> (Jo 9:39).</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Muito poucos são os que creem em ti em comparação dos que fazem escárnio; por isso parece coisa dura seguir o juízo de tão pouca gente.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">Savonarola:</span> Esta razão é muito frívola, porque vemos no mundo poucos homens de bom juízo... E no Novo e no Antigo Testamento lê-se que poucos seguiam os profetas, a Cristo e aos Apóstolos em comparação daqueles que os perseguiam. Demais, há grande diferença entre os que ouvem estas coisas da boca daquele que as preanuncia e os que depois as ouvem referir por outros: pois outra coisa é ouvir aquele que sente estas coisas por dentro, e ouvir a viva voz com a ordem e a eficácia das palavras juntamente com a consonância das Escrituras, do que ouvi-las dizer secas e nuas, desordenadas e quase mortas e sem espírito. E por isso bem disse São Jerônimo: <em>“Tem não sei quê de energia latente o ato da viva voz”</em>. Donde está escrito: <em>“Dar-vos-ei boca e sabedoria a que não poderão resistir nem contradizer todos os vossos adversários”</em> (Lc 21:15). E de Santo Estêvão se lê que <em>“não podiam resistir à sabedoria e ao Espírito pelo qual falava”</em> (At 6:10).</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <p><span class="speaker">O Tentador:</span> Alguns dizem que disseste muitas coisas que não foram verdadeiras, e por isso não creem tampouco nas outras. Além disso, fizeste-te a fábula de todo o povo florentino e da Itália, e estás em perigo da tua vida; seria bom que calasses agora. E, visto que respondeste às objeções mais difíceis, alguns dizem que profetizas por malícia — para adquirir glória, dignidade e riquezas — e que essa profecia não produz fruto, parecendo antes ostentação.</p>
+        </div>
+
+        <div class="dialogue-turn">
+          <aside class="margin-note"><span class="margin-tag">Intermitência do Dom Profético</span>Mesmo os verdadeiros profetas não têm o Espírito de profecia à sua disposição permanente; fora do impulso direto do Espírito, podem errar por conjectura humana.</aside>
+          <p><span class="speaker">Savonarola:</span> Tudo quanto publicamente preanunciei ou veio ou virá, e não cairá um mínimo jota por terra. Mas deve notar-se que no meu falar privado, porque sou homem e então falo como homem, poderia porventura ter dito alguma coisa por conjectura humana... Demais, <mark class="spirit-highlight"><strong>deve saber-se que o Espírito da profecia não está sempre presente ao profeta, mas vai e vem segundo apraz a Deus</strong>, nem demonstra tudo, mas mais e menos como quer o Espírito Santo; donde o profeta Natã, por espírito próprio, disse a Davi que edificasse o templo porque o Senhor era com ele, mas depois o Espírito Santo fê-lo revogar o seu dito (2 Sm 7:3–5).</mark> E por isso erram alguns néscios que dizem terem falado comigo e eu não ter conhecido o segredo do seu coração — como se quisessem dizer que todo aquele que é profeta é Deus e conhece todas as coisas! <em>Erram, não conhecendo as Escrituras nem o poder de Deus</em>. O grande profeta Eliseu, quando veio a ele aquela sunamita cujo filho morrera, disse: <em>“A sua alma está em amargura, e o Senhor o ocultou de mim e não mo revelou”</em> (2 Rs 4:27).</p>
+
+          <p>Quanto a ser escarnecido e perseguido: não busco agradar aos homens, mas a Deus, pois <em>se ainda agradasse aos homens, não seria servo de Cristo</em> (Gl 1:10). Antes, consolo-me tanto mais quanto vejo a nossa doutrina, empresas e obras serem semelhantes às de Cristo, dos Apóstolos e dos santos profetas, que foram odiados e perseguidos cruelmente pela verdade — e isto é sinal de eleição, dizendo Cristo: <em>“Bem-aventurados sereis quando os homens vos odiarem e perseguirem... alegrai-vos e exultai... porque assim perseguiram os profetas que foram antes de vós”</em> (Mt 5:11–12).</p>
+
+          <p>Quanto ao motivo e ao fruto: toda a cidade testemunha que eu e meus irmãos vivemos em pobreza e simplicidade, sem buscar riquezas, honras nem dignidades eclesiásticas; pelo contrário, ao preanunciar as coisas futuras sempre se adquire mais perseguição do que honra. E <em>pelos efeitos se conhecem as causas</em>: saiu grandíssimo fruto nas almas em Florença, uma reforma de costumes e do governo que todos reputavam impossível, e muitas coisas milagrosas se seguiram na cidade. De sorte que estas pregações e preanúncios não são inúteis, como dizeis, mas muito frutuosos, porque induzem os homens à penitência e preparam os eleitos de Deus para suportarem com paciência as tribulações futuras: pois <em>os dardos previstos ferem menos</em>.</p>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- PARTE III -->
+      <section id="parte-3">
+        <h2>Parte III — Conclusão da Visão, Profecia Absoluta vs. Condicional e Epílogo</h2>
+
+        <p><em>[Na sequência narrativa do livrinho (folhas centrais da edição de 1495), após afastar o Tentador, Savonarola prossegue com a Simplicidade, a Fé, a Oração e a Paciência até os muros do Paraíso celeste, onde entrega o dom do coração de Florença diante do trono da Virgem e da corte celeste, recebendo a confirmação final das promessas condicionadas à penitência e à justiça da cidade.]</em></p>
+
+        <p>Disse eu então [na visão, diante da resposta para Florença]: “Se eu for perguntado: <em>Quando hão de acontecer estas coisas?</em> — que respondo eu?” Foi-me respondido: <em>“Depressa e velozmente (Cito et velociter).”</em> Mas dize-lhes que, assim como quando começaste a pregar os flagelos da Itália há já cinco anos na cidade de Florença (embora já faça mais de dez anos que os começaste a pregar alhures), naquele princípio, quando dizias que viriam depressa e velozmente, acrescentavas: “Não digo este ano, nem estes dois anos, nem passarão dez”, e todavia o flagelo veio antes e mais depressa do que se cria — assim dize agora: “Digo <em>depressa e velozmente</em>, nem determino o presente mês de abril, nem o mês de julho, nem o de setembro, nem um ano, nem dois, nem outro tempo determinado; mas depressa e velozmente.” E por isso será talvez mais depressa do que muitos pensam.</p>
+
+        <p>E, querendo despedir-me daquela visão por cansaço dos trabalhos suportados pelo povo florentino, consolaram-me dizendo: <em>“Ainda te resta um grande caminho; mas fortalece-te no Senhor e sê robusto, porque o Senhor é contigo; e, se perseverares até o fim, serás salvo. Não tenhas medo dos teus adversários, e sê alegre nas tribulações, porque em breve virás para a nossa companhia depois de muitos trabalhos e terás a coroa da vida que Deus prometeu aos que o amam.”</em> E descendo com grande júbilo entoamos o Salmo CXVII: <em>“Dai graças ao Senhor, porque ele é bom, porque a sua misericórdia dura para sempre... O Senhor é meu ajudador, não temerei o que o homem me possa fazer.”</em></p>
+
+        <h3>Profecia Absoluta (de Presciência) e Profecia Condicional (de Cominação)</h3>
+
+        <p>Depois desta pregação, prosseguindo no pregar publicamente, disse e muitas vezes reconfirmei que o Rei da França foi eleito por Deus ministro da sua justiça... Todavia, estas promessas e graças feitas a este Rei da França são condicionadas e não absolutas — como é absoluta a reforma da Igreja e as graças prometidas aos florentinos. E, para que cada homem entenda o que quer dizer <em>profecia absoluta</em> e <em>condicionada</em>, deve notar-se que Deus conhece as coisas futuras de dois modos: um é que as conhece segundo o que são presentes à sua eternidade; o outro modo é que as conhece segundo procedem da ordem das suas causas. E, embora Deus sempre as conheça destes dois modos juntos, todavia, porque o efeito não recebe toda a virtude de sua causa (sobretudo quando a causa é muito excelente, como é Deus), os profetas não recebem sempre de Deus o conhecimento das coisas futuras segundo ambos estes modos juntos; mas algumas vezes segundo o primeiro modo, e então aquele conhecimento chama-se <strong>profecia de presciência</strong> ou de predestinação; outras vezes o recebem segundo o outro modo, e então tal conhecimento chama-se <strong>profecia condicionada, de cominação ou de promessa</strong>, porque se deve entender que tais coisas preanunciadas acontecerão se não se mudar a ordem das causas das quais ordenadamente hão de proceder. E deste modo Jonas disse: <em>“Ainda quarenta dias, e Nínive será subvertida”</em> (Jn 3:4), as quais palavras não eram falsas, porque se entendiam assim: que os pecados de Nínive mereciam que depois de quarenta dias ela fosse destruída. E semelhantemente Isaías disse a Ezequias, rei de Jerusalém: <em>“Põe em ordem a tua casa, porque morrerás e não viverás”</em> (Is 38:1); com as quais palavras se entendia que a disposição do seu corpo era tal que o ordenava à morte e por via natural não podia escapar. O profeta, pois, que aprende de Deus e que simplesmente deve obedecer a Deus, deve também preanunciar as coisas futuras daquele modo que lhe é ordenado por Deus; de outro modo incorreria em pecado, como fez Jonas, o qual pela sua desobediência foi punido, conforme está descrito na sua profecia.</p>
+
+        <h3>Epílogo aos Eleitos de Deus</h3>
+
+        <p>Eu sei que muitos homens carnais e inexperientes destas coisas farão escárnio de mim, e dirão que estas coisas foram inventadas e ordenadas por invenção humana, e que são antes ficções poéticas do que visões ou profecias. Vão estes tais ler os profetas — sobretudo Ezequiel, Daniel e Zacarias — e acharão semelhantes coisas feitas neles pelo Espírito Santo, as quais eles escreveram sem declarar o mistério, mas deixando-o ao exercício dos santos doutores; e creiam estes tais que os profetas viram muito mais coisas com inumeráveis circunstâncias do que as que escreveram. Mas eu quis estender esta visão com a sua declaração para consolação dos eleitos e também para remover muitas calúnias dos adversários, embora a minha intenção fosse antes escondê-la; mas, como disse, fui constrangido a escrevê-la. E tudo o que escrevi é verdadeiro, e não cairá por terra um só mínimo jota que não se cumpra.</p>
+
+        <p>Se os homens creem nos livros dos mercadores, nas cartas e instrumentos públicos dos tabeliães, e nos outros homens dos quais está escrito <em>“todo homem é mentiroso”</em> (Sl 116:11), e nos astrólogos falazes e nos demônios a quem os maus mestres muitas vezes vão pedir conselho — os quais são mentirosos e pais da mentira —, quanto mais deveriam crer nestas coisas das quais já viram boa parte acontecer, sobretudo não me tendo jamais podido achar em mentira e tendo-lhes Deus já dado muitos sinais de que estas coisas procedem dele e não de invenção humana!</p>
+
+        <p>Rogo aos eleitos de Deus que em tanta contradição não se turbem, mas tanto mais se firmem nesta fé quanto mais veem as nossas coisas assemelharem-se à doutrina de Cristo, dos profetas, dos apóstolos e de todos os outros santos — tanto na verdade e no modo quanto nas perseguições —, como muitas vezes declarei pelas Sagradas Escrituras. Agradeçam a Deus que lhes concedeu tanta luz para conhecerem a verdade que procede dele, e não se admirem se muitos não creem e outros nos perseguem; porque Cristo, com outra eficácia que nós não temos, pregava ao povo hebreu e confirmava a sua doutrina com milagres grandes e estupendos, e todavia poucos creram nele e muitos o perseguiram, a ponto de no dia da sua paixão todo homem o abandonar e permanecer a fé perfeita somente na Virgem Mãe. E ninguém deve duvidar de que os eleitos de Deus se percam; porque, como diz o Apóstolo: <em>“O firme fundamento de Deus permanece, tendo este selo: O Senhor conhece os que são seus; e aparte-se da iniquidade todo aquele que invoca o nome do Senhor”</em> (2 Tm 2:19)... Portanto, ao Rei dos séculos, imortal, invisível, único Deus, seja honra e glória pelos séculos dos séculos. Amém.</p>
+
+        <p><strong>FINIS · DEO GRATIAS.</strong><br>
+        <em>Impresso em Florença por Ser Lorenzo Morgiani e Giovanni di Magonza, Ano 1495, primeiro dia de setembro.</em></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
