@@ -12,9 +12,9 @@ Este catálogo reúne livros, tratados, sermões, comentários bíblicos, cartas
 | :--- | :--- | :---: | :--- |
 | 1. Proto-Reformadores (séc. XIV–XV) | `01-proto-reformadores/` | 7 | Concluído para fontes abertas (6/7 traduzidas; 1.4 sem texto aberto) |
 | 2. Reforma do Século XVI | `02-reforma-sec-xvi/` | 12 | Concluído para fontes abertas (11/12 traduzidas; 2.9 sem OCR/texto aberto) |
-| 3. Puritanos, Covenanters, Huguenotes e *Nadere Reformatie* (Séc. XVII) | `03-puritanos-e-covenanters-sec-xvii/` | 31 | Concluído para fontes abertas (29/31 traduzidas; 3.5 e 3.22 sem fonte aberta) |
+| 3. Puritanos, Covenanters, Huguenotes e *Nadere Reformatie* (Séc. XVII) | `03-puritanos-e-covenanters-sec-xvii/` | 31 | Concluído para fontes abertas (30/31 traduzidas; 3.22 sem fonte aberta) |
 | 4. Reformados do Século XVIII | `04-reformados-sec-xviii/` | 16 | Concluído (16/16 traduzidas) |
-| **Total** | — | **66** | **62/66 traduzidas** *(4 sem fonte textual aberta: 1.4, 2.9, 3.5, 3.22)* |
+| **Total** | — | **66** | **63/66 traduzidas** *(3 sem fonte textual aberta: 1.4, 2.9, 3.22)* |
 
 ---
 
